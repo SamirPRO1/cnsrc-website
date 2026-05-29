@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Result, Driver, Team, PointsTable } from "@/lib/types";
+import type { Result, Driver, Team, PointsTable, Penalty } from "@/lib/types";
 import { INPUT_STYLE, SELECT_STYLE } from "./admin-form-field";
 import AdminButton from "./admin-button";
 
@@ -13,6 +13,10 @@ interface Props {
   onChange: (results: Result[]) => void;
   pointsTable?: PointsTable;
   isRace2?: boolean;
+  /** Persistent time penalties stored on the session. */
+  penalties?: Penalty[];
+  /** Called whenever the penalty list is edited. */
+  onPenaltiesChange?: (penalties: Penalty[]) => void;
 }
 
 const EMPTY_RESULT: Result = {
@@ -52,9 +56,37 @@ export default function ResultsEditor({
   onChange,
   pointsTable,
   isRace2 = false,
+  penalties: penaltyList = [],
+  onPenaltiesChange,
 }: Props) {
   const [rows, setRows] = useState<Result[]>(results);
-  const [penalties, setPenalties] = useState<Record<string, number>>({});
+
+  // Map driverId → seconds for the editor; serialised back to a Penalty[] on save.
+  const initialPenaltyMap: Record<string, number> = {};
+  for (const p of penaltyList) {
+    if (p.driverId && p.seconds > 0) {
+      initialPenaltyMap[p.driverId] = (initialPenaltyMap[p.driverId] ?? 0) + p.seconds;
+    }
+  }
+  const [penalties, setPenalties] = useState<Record<string, number>>(initialPenaltyMap);
+
+  const propagatePenalties = (next: Record<string, number>) => {
+    if (!onPenaltiesChange) return;
+    const arr: Penalty[] = Object.entries(next)
+      .filter(([, sec]) => sec > 0)
+      .map(([driverId, seconds]) => ({ driverId, seconds }));
+    onPenaltiesChange(arr);
+  };
+
+  const setPenalty = (driverId: string, seconds: number) => {
+    setPenalties((prev) => {
+      const next = { ...prev };
+      if (seconds > 0) next[driverId] = seconds;
+      else delete next[driverId];
+      propagatePenalties(next);
+      return next;
+    });
+  };
 
   const update = (idx: number, patch: Partial<Result>) => {
     const next = rows.map((r, i) => (i === idx ? { ...r, ...patch } : r));
@@ -152,7 +184,8 @@ export default function ResultsEditor({
 
     setRows(newRows);
     onChange(newRows);
-    setPenalties({});
+    // Don't zero penalties — they persist on the session and must remain
+    // visible/editable (and survive re-ingest).
   };
 
   const penalizableRows = rows.filter((r) => r.status === "finished" && r.driverId);
@@ -354,9 +387,7 @@ export default function ResultsEditor({
                   min={0}
                   step={0.5}
                   value={penalties[r.driverId] ?? 0}
-                  onChange={(e) =>
-                    setPenalties((prev) => ({ ...prev, [r.driverId]: +e.target.value }))
-                  }
+                  onChange={(e) => setPenalty(r.driverId, +e.target.value)}
                   style={{ ...INPUT_STYLE, width: 64, padding: "4px 6px", fontSize: 12 }}
                 />
                 <span style={{ fontSize: 11, color: "var(--text-tertiary)" }}>s</span>

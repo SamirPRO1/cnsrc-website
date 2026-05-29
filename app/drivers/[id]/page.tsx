@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getDriverProfile, listDrivers } from "@/lib/data";
+import { getDriverProfile } from "@/lib/data";
 import { TopNav } from "@/components/ui/top-nav";
 import { Glass } from "@/components/ui/glass";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
@@ -13,9 +13,7 @@ import { Stagger } from "@/components/ui/effects/Stagger";
 import { AnimatedNumber } from "@/components/ui/effects/AnimatedNumber";
 import { TextScramble } from "@/components/ui/effects/TextScramble";
 
-export async function generateStaticParams() {
-  return listDrivers().map((d) => ({ id: d.id }));
-}
+export const dynamic = "force-dynamic";
 
 export default async function DriverProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

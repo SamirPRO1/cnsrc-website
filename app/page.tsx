@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { listChampionships, getStandings, getDriver, getTeam } from "@/lib/data";
 import { TopNav } from "@/components/ui/top-nav";
+
+export const dynamic = "force-dynamic";
 import { Glass } from "@/components/ui/glass";
 import { LiveChip, Chip } from "@/components/ui/chip";
 import { SectionHeading } from "@/components/ui/section-heading";

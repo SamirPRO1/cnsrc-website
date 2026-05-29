@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { listDrivers, listTeams, getDriverRaceCount } from "@/lib/data";
 import { TopNav } from "@/components/ui/top-nav";
+
+export const dynamic = "force-dynamic";
 import { Glass } from "@/components/ui/glass";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { CNSRCFooter } from "@/components/ui/footer";

@@ -20,7 +20,7 @@ interface DataTableProps<T = any> {
 export function DataTable<T>({ columns, rows, leaderRowIndex = 0, rowBg }: DataTableProps<T>) {
   return (
     <div style={{ overflowX: "auto" }}>
-      <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--font-body)" }}>
+      <table style={{ width: "100%", minWidth: "max-content", borderCollapse: "collapse", fontFamily: "var(--font-body)" }}>
         <thead>
           <tr>
             {columns.map((c, i) => (

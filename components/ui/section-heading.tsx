@@ -13,7 +13,8 @@ export function SectionHeading({ eyebrow, title, right }: SectionHeadingProps) {
         display: "flex",
         alignItems: "baseline",
         justifyContent: "space-between",
-        gap: 16,
+        flexWrap: "wrap",
+        gap: 10,
         margin: "0 0 10px",
       }}
     >

@@ -1,16 +1,10 @@
+import fs from "fs";
+import path from "path";
 import type { Championship, Driver, Team, TrackRef, Session, Round } from "@/lib/types";
 
-// Static JSON imports — re-deploy when new files are added to data/
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const RAW_CHAMPIONSHIPS: unknown[] = [
-  require("@/data/cnsrc-s01.json"),
-  require("@/data/cnsrc-s02.json"),
-  require("@/data/cnsrc-s03.json"),
-];
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const RAW_REGISTRY: { drivers: Driver[]; teams: Team[] } = require("@/data/drivers.json");
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const RAW_TRACKS: { tracks: TrackRef[] } = require("@/data/tracks.json");
+function readJson<T>(file: string): T {
+  return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", file), "utf-8")) as T;
+}
 
 interface Store {
   championships: Map<string, Championship>;
@@ -24,6 +18,14 @@ interface Store {
 let _store: Store | null = null;
 
 function buildStore(): Store {
+  const RAW_CHAMPIONSHIPS: unknown[] = [
+    readJson("cnsrc-s01.json"),
+    readJson("cnsrc-s02.json"),
+    readJson("cnsrc-s03.json"),
+  ];
+  const RAW_REGISTRY = readJson<{ drivers: Driver[]; teams: Team[] }>("drivers.json");
+  const RAW_TRACKS = readJson<{ tracks: TrackRef[] }>("tracks.json");
+
   const store: Store = {
     championships: new Map(),
     drivers: new Map(),

@@ -45,6 +45,12 @@ export const IncidentSchema = z.object({
   summary: z.string(),
 });
 
+export const PenaltySchema = z.object({
+  driverId: z.string(),
+  seconds: z.number(),
+  reason: z.string().optional(),
+});
+
 export const SessionSchema = z.object({
   id: z.string(),
   type: z.enum(["practice", "qualifying", "race"]),
@@ -55,6 +61,9 @@ export const SessionSchema = z.object({
   incidents: z.array(IncidentSchema),
   status: z.enum(["upcoming", "live", "done"]).optional().default("done"),
   raceDataFile: z.string().optional(),
+  /** Time penalties (in seconds) added to a driver's TotalTime during ingest.
+   *  Persisted so they survive re-ingestion of the underlying race file. */
+  penalties: z.array(PenaltySchema).optional().default([]),
 });
 
 export const TrackRefSchema = z.object({
@@ -94,6 +103,13 @@ export const ChampionshipSchema = z.object({
   status: z.enum(["upcoming", "live", "complete"]),
   pointsTable: PointsTableSchema.optional(),
   teamPoints: z.boolean().optional().default(false),
+  /** Minimum fraction of winner's laps a driver must complete to score points
+   *  (and avoid DNF classification). 0.75 = 75% of winner's laps. */
+  minLapsPercent: z.number().min(0).max(1).optional().default(0.75),
+  /** Per-driver class overrides. driverId → class id. Applied at ingest, before
+   *  results are grouped/sorted. Use when an admin decides a driver competes in
+   *  a different class than the AC race file declares (e.g. PRO → AM). */
+  classOverrides: z.record(z.string(), z.string()).optional().default({}),
 });
 
 export const DriverSchema = z.object({
@@ -158,6 +174,7 @@ export type ClassDef       = z.infer<typeof ClassDefSchema>;
 export type Result         = z.infer<typeof ResultSchema>;
 export type Lap            = z.infer<typeof LapSchema>;
 export type Incident       = z.infer<typeof IncidentSchema>;
+export type Penalty        = z.infer<typeof PenaltySchema>;
 export type Session        = z.infer<typeof SessionSchema>;
 export type TrackRef       = z.infer<typeof TrackRefSchema>;
 export type Round          = z.infer<typeof RoundSchema>;

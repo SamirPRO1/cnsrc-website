@@ -92,6 +92,10 @@ export async function POST(
     teamForDriver: (driverId) => driverIdToTeam.get(driverId) ?? "",
     pointsTable: champ.pointsTable,
     isRace2,
+    minLapsPercent: champ.minLapsPercent ?? 0.75,
+    // Persistent penalties survive re-ingest — applied here, not in the editor.
+    penalties: session.penalties ?? [],
+    classOverrides: champ.classOverrides ?? {},
   };
 
   const ingested = ingestRaceFile(race, opts);

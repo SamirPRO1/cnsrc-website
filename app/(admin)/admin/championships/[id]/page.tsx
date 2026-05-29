@@ -174,11 +174,14 @@ export default function ChampionshipDetailPage({
           </AdminButton>
         </div>
         {!editingMeta && (
-          <div style={{ display: "flex", gap: 16, fontSize: 13 }}>
+          <div style={{ display: "flex", gap: 16, fontSize: 13, flexWrap: "wrap" }}>
             <span style={{ color: "var(--text-secondary)" }}>{champ.name}</span>
             <span style={{ color: "var(--text-tertiary)" }}>{champ.status}</span>
             <span style={{ color: champ.teamPoints ? "var(--status-success)" : "var(--text-tertiary)" }}>
               Puntos por equipo: {champ.teamPoints ? "ON" : "OFF"}
+            </span>
+            <span style={{ color: "var(--text-tertiary)" }}>
+              Mín. distancia para puntos: {Math.round(((champ.minLapsPercent ?? 0.75)) * 100)}%
             </span>
           </div>
         )}
@@ -218,6 +221,26 @@ export default function ChampionshipDetailPage({
                 <span style={{ color: "var(--text-primary)" }}>Puntos por equipo</span>
                 <span style={{ color: "var(--text-tertiary)", fontSize: 11 }}>Muestra tabla de clasificación por equipos en la página pública</span>
               </label>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "200px 1fr", gap: 12, alignItems: "end", marginBottom: 12 }}>
+              <AdminFormField label="Mín. distancia para puntos (%)">
+                <input
+                  style={{ ...INPUT_STYLE, fontFamily: "var(--font-mono)", textAlign: "right" }}
+                  type="number"
+                  min={0}
+                  max={100}
+                  step={1}
+                  value={Math.round(((champ.minLapsPercent ?? 0.75)) * 100)}
+                  onChange={(e) => {
+                    const pct = Math.min(100, Math.max(0, parseFloat(e.target.value) || 0));
+                    champ.minLapsPercent = pct / 100;
+                    refetch();
+                  }}
+                />
+              </AdminFormField>
+              <span style={{ color: "var(--text-tertiary)", fontSize: 11, paddingBottom: 8 }}>
+                Pilotos que completen menos del % de vueltas del ganador serán DNF y no recibirán puntos. Se aplica al ingerir resultados.
+              </span>
             </div>
             <AdminButton onClick={handleSaveMeta} disabled={saving}>
               {saving ? "Guardando..." : "Guardar Metadatos"}

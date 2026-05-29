@@ -166,99 +166,99 @@
           },
           "results": [
             {
+              "driverId": "d01",
+              "teamId": "t-team-simruina",
+              "classId": "indycar",
               "pos": 1,
               "gridPos": 1,
-              "driverId": "d01",
-              "teamId": "",
-              "classId": "indycar",
               "bestLap": "1:45.071",
               "gap": "—",
               "points": 26,
               "status": "finished"
             },
             {
+              "driverId": "d05",
+              "teamId": "t-team-colibri",
+              "classId": "indycar",
               "pos": 2,
               "gridPos": 6,
-              "driverId": "d05",
-              "teamId": "",
-              "classId": "indycar",
               "bestLap": "1:48.930",
               "gap": "+29.258",
               "points": 18,
               "status": "finished"
             },
             {
+              "driverId": "d26",
+              "teamId": "t-team-simruina",
+              "classId": "indycar",
               "pos": 3,
               "gridPos": 3,
-              "driverId": "d26",
-              "teamId": "",
-              "classId": "indycar",
               "bestLap": "1:49.494",
               "gap": "+46.160",
               "points": 15,
               "status": "finished"
             },
             {
+              "driverId": "d02",
+              "teamId": "t-team-pote",
+              "classId": "indycar",
               "pos": 4,
               "gridPos": 2,
-              "driverId": "d02",
-              "teamId": "",
-              "classId": "indycar",
               "bestLap": "1:48.727",
               "gap": "+46.257",
               "points": 12,
               "status": "finished"
             },
             {
-              "pos": 5,
-              "gridPos": 4,
               "driverId": "d04",
               "teamId": "",
               "classId": "indycar",
+              "pos": 5,
+              "gridPos": 4,
               "bestLap": "1:50.984",
               "gap": "+55.054",
               "points": 10,
               "status": "finished"
             },
             {
+              "driverId": "d06",
+              "teamId": "t-team-colibri",
+              "classId": "indycar",
               "pos": 6,
               "gridPos": 5,
-              "driverId": "d06",
-              "teamId": "",
-              "classId": "indycar",
               "bestLap": "1:51.272",
               "gap": "+1:03.200",
               "points": 8,
               "status": "finished"
             },
             {
-              "pos": 1,
-              "gridPos": 11,
               "driverId": "d09",
               "teamId": "",
               "classId": "am",
+              "pos": 1,
+              "gridPos": 11,
               "bestLap": "1:53.039",
               "gap": "—",
               "points": 25,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 12,
               "driverId": "d10",
               "teamId": "",
               "classId": "am",
+              "pos": 2,
+              "gridPos": 12,
               "bestLap": "1:55.768",
               "gap": "+42.378",
               "points": 18,
               "status": "finished"
             },
             {
+              "driverId": "d08",
+              "teamId": "t-rusteze",
+              "classId": "am",
               "pos": 3,
               "gridPos": 10,
-              "driverId": "d08",
-              "teamId": "",
-              "classId": "am",
               "bestLap": "1:51.236",
               "gap": "+47.467",
               "points": 16,
@@ -276,7 +276,8 @@
                 "29.263"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681624
             },
             {
               "driverId": "d01",
@@ -288,7 +289,8 @@
                 "29.501"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681731
             },
             {
               "driverId": "d01",
@@ -300,7 +302,8 @@
                 "29.142"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681836
             },
             {
               "driverId": "d01",
@@ -312,7 +315,8 @@
                 "29.174"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681942
             },
             {
               "driverId": "d01",
@@ -324,7 +328,8 @@
                 "28.997"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682048
             },
             {
               "driverId": "d01",
@@ -336,7 +341,8 @@
                 "29.344"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682154
             },
             {
               "driverId": "d01",
@@ -348,7 +354,8 @@
                 "29.020"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682259
             },
             {
               "driverId": "d02",
@@ -360,7 +367,8 @@
                 "30.100"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681629
             },
             {
               "driverId": "d02",
@@ -372,7 +380,8 @@
                 "29.750"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681738
             },
             {
               "driverId": "d02",
@@ -384,7 +393,8 @@
                 "29.970"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681848
             },
             {
               "driverId": "d02",
@@ -396,7 +406,8 @@
                 "30.203"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681958
             },
             {
               "driverId": "d02",
@@ -408,7 +419,8 @@
                 "29.790"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682067
             },
             {
               "driverId": "d02",
@@ -420,7 +432,8 @@
                 "30.173"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682185
             },
             {
               "driverId": "d02",
@@ -432,7 +445,8 @@
                 "31.536"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682305
             },
             {
               "driverId": "d26",
@@ -444,7 +458,8 @@
                 "30.137"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681630
             },
             {
               "driverId": "d26",
@@ -456,7 +471,8 @@
                 "32.409"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681741
             },
             {
               "driverId": "d26",
@@ -468,7 +484,8 @@
                 "30.424"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681857
             },
             {
               "driverId": "d26",
@@ -480,7 +497,8 @@
                 "30.140"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681968
             },
             {
               "driverId": "d26",
@@ -492,7 +510,8 @@
                 "38.115"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682086
             },
             {
               "driverId": "d26",
@@ -504,7 +523,8 @@
                 "30.124"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682195
             },
             {
               "driverId": "d26",
@@ -516,7 +536,8 @@
                 "30.870"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682305
             },
             {
               "driverId": "d05",
@@ -528,7 +549,8 @@
                 "29.745"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681631
             },
             {
               "driverId": "d05",
@@ -540,7 +562,8 @@
                 "30.268"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681741
             },
             {
               "driverId": "d05",
@@ -552,7 +575,8 @@
                 "30.150"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681851
             },
             {
               "driverId": "d05",
@@ -564,7 +588,8 @@
                 "29.831"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681960
             },
             {
               "driverId": "d05",
@@ -576,7 +601,8 @@
                 "30.334"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682069
             },
             {
               "driverId": "d05",
@@ -588,7 +614,8 @@
                 "29.799"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682178
             },
             {
               "driverId": "d05",
@@ -600,7 +627,8 @@
                 "30.533"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682288
             },
             {
               "driverId": "d04",
@@ -612,7 +640,8 @@
                 "30.362"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681633
             },
             {
               "driverId": "d04",
@@ -624,7 +653,8 @@
                 "30.280"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681744
             },
             {
               "driverId": "d04",
@@ -636,7 +666,8 @@
                 "30.389"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681856
             },
             {
               "driverId": "d04",
@@ -648,7 +679,8 @@
                 "30.587"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681969
             },
             {
               "driverId": "d04",
@@ -660,7 +692,8 @@
                 "35.226"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682090
             },
             {
               "driverId": "d04",
@@ -672,7 +705,8 @@
                 "32.516"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682203
             },
             {
               "driverId": "d04",
@@ -684,7 +718,8 @@
                 "30.689"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682314
             },
             {
               "driverId": "d09",
@@ -696,7 +731,8 @@
                 "31.814"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681637
             },
             {
               "driverId": "d09",
@@ -708,7 +744,8 @@
                 "31.626"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681751
             },
             {
               "driverId": "d09",
@@ -720,7 +757,8 @@
                 "30.896"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681864
             },
             {
               "driverId": "d09",
@@ -732,7 +770,8 @@
                 "31.153"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681977
             },
             {
               "driverId": "d09",
@@ -744,7 +783,8 @@
                 "31.891"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682092
             },
             {
               "driverId": "d09",
@@ -756,7 +796,8 @@
                 "31.573"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682206
             },
             {
               "driverId": "d09",
@@ -768,7 +809,8 @@
                 "31.289"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682320
             },
             {
               "driverId": "d06",
@@ -780,7 +822,8 @@
                 "30.667"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681642
             },
             {
               "driverId": "d06",
@@ -792,7 +835,8 @@
                 "31.117"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681754
             },
             {
               "driverId": "d06",
@@ -804,7 +848,8 @@
                 "31.306"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681873
             },
             {
               "driverId": "d06",
@@ -816,7 +861,8 @@
                 "30.627"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681985
             },
             {
               "driverId": "d06",
@@ -828,7 +874,8 @@
                 "30.042"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682096
             },
             {
               "driverId": "d06",
@@ -840,7 +887,8 @@
                 "30.239"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682211
             },
             {
               "driverId": "d06",
@@ -852,7 +900,8 @@
                 "30.578"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682322
             },
             {
               "driverId": "d08",
@@ -864,7 +913,8 @@
                 "36.518"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681643
             },
             {
               "driverId": "d08",
@@ -876,7 +926,8 @@
                 "30.199"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681785
             },
             {
               "driverId": "d08",
@@ -888,7 +939,8 @@
                 "30.451"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681896
             },
             {
               "driverId": "d08",
@@ -900,7 +952,8 @@
                 "30.861"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682008
             },
             {
               "driverId": "d08",
@@ -912,7 +965,8 @@
                 "31.334"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682124
             },
             {
               "driverId": "d08",
@@ -924,7 +978,8 @@
                 "32.085"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682243
             },
             {
               "driverId": "d08",
@@ -936,7 +991,8 @@
                 "31.864"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682367
             },
             {
               "driverId": "d10",
@@ -948,7 +1004,8 @@
                 "38.080"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681647
             },
             {
               "driverId": "d10",
@@ -960,7 +1017,8 @@
                 "32.980"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681764
             },
             {
               "driverId": "d10",
@@ -972,7 +1030,8 @@
                 "30.946"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739681879
             },
             {
               "driverId": "d10",
@@ -984,7 +1043,8 @@
                 "31.841"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682007
             },
             {
               "driverId": "d10",
@@ -996,7 +1056,8 @@
                 "31.600"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682125
             },
             {
               "driverId": "d10",
@@ -1008,7 +1069,8 @@
                 "31.725"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682243
             },
             {
               "driverId": "d10",
@@ -1020,7 +1082,8 @@
                 "34.903"
               ],
               "compound": "S",
-              "cut": false
+              "cut": false,
+              "timestamp": 1739682362
             }
           ],
           "incidents": [
@@ -1348,110 +1411,110 @@
           },
           "results": [
             {
-              "pos": 1,
-              "gridPos": 6,
               "driverId": "d01",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 1,
+              "gridPos": 6,
               "bestLap": "1:45.141",
               "gap": "—",
               "points": 39,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 5,
               "driverId": "d05",
               "teamId": "t-team-colibri",
               "classId": "indycar",
+              "pos": 2,
+              "gridPos": 5,
               "bestLap": "1:48.033",
               "gap": "+40.425",
               "points": 27,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 2,
               "driverId": "d04",
               "teamId": "",
               "classId": "indycar",
+              "pos": 3,
+              "gridPos": 2,
               "bestLap": "1:48.712",
               "gap": "+1:37.078",
               "points": 22.5,
               "status": "finished"
             },
             {
-              "pos": 4,
-              "gridPos": 4,
               "driverId": "d26",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 4,
+              "gridPos": 4,
               "bestLap": "1:49.680",
               "gap": "+1 Vlt",
               "points": 18,
               "status": "finished"
             },
             {
-              "pos": 5,
-              "gridPos": 3,
               "driverId": "d02",
               "teamId": "t-team-pote",
               "classId": "indycar",
+              "pos": 5,
+              "gridPos": 3,
               "bestLap": "1:49.973",
               "gap": "+1 Vlt",
               "points": 15,
               "status": "finished"
             },
             {
-              "pos": 6,
-              "gridPos": 1,
               "driverId": "d06",
               "teamId": "t-team-colibri",
               "classId": "indycar",
+              "pos": 6,
+              "gridPos": 1,
               "bestLap": "1:51.748",
               "gap": "+4 Vlts",
-              "points": 12,
-              "status": "finished"
+              "points": 0,
+              "status": "dnf"
             },
             {
-              "pos": 1,
-              "gridPos": 10,
               "driverId": "d08",
               "teamId": "t-rusteze",
               "classId": "am",
+              "pos": 1,
+              "gridPos": 10,
               "bestLap": "1:51.027",
               "gap": "—",
               "points": 39,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 12,
               "driverId": "d09",
               "teamId": "",
               "classId": "am",
+              "pos": 2,
+              "gridPos": 12,
               "bestLap": "1:52.016",
               "gap": "+1.943",
               "points": 27,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 11,
               "driverId": "d10",
               "teamId": "",
               "classId": "am",
+              "pos": 3,
+              "gridPos": 11,
               "bestLap": "1:56.358",
               "gap": "+2 Vlts",
               "points": 22.5,
               "status": "finished"
             },
             {
-              "pos": 4,
-              "gridPos": 16,
               "driverId": "d24",
               "teamId": "t-art-motorsport",
               "classId": "am",
+              "pos": 4,
+              "gridPos": 16,
               "bestLap": "2:04.555",
               "gap": "+10 Vlts",
               "points": 0,
@@ -3933,125 +3996,125 @@
           },
           "results": [
             {
-              "pos": 1,
-              "gridPos": 1,
               "driverId": "d01",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 1,
+              "gridPos": 1,
               "bestLap": "1:45.597",
               "gap": "—",
               "points": 26,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 2,
               "driverId": "d07",
               "teamId": "t-team-pote",
               "classId": "indycar",
+              "pos": 2,
+              "gridPos": 2,
               "bestLap": "1:48.343",
               "gap": "+15.242",
               "points": 18,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 3,
               "driverId": "d26",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 3,
+              "gridPos": 3,
               "bestLap": "1:49.223",
               "gap": "+24.842",
               "points": 15,
               "status": "finished"
             },
             {
-              "pos": 4,
-              "gridPos": 6,
               "driverId": "d04",
               "teamId": "",
               "classId": "indycar",
+              "pos": 4,
+              "gridPos": 6,
               "bestLap": "1:48.849",
               "gap": "+25.286",
               "points": 12,
               "status": "finished"
             },
             {
-              "pos": 5,
-              "gridPos": 7,
               "driverId": "d05",
               "teamId": "t-team-colibri",
               "classId": "indycar",
+              "pos": 5,
+              "gridPos": 7,
               "bestLap": "1:48.375",
               "gap": "+28.066",
               "points": 10,
               "status": "finished"
             },
             {
-              "pos": 6,
-              "gridPos": 4,
               "driverId": "d11",
               "teamId": "",
               "classId": "indycar",
+              "pos": 6,
+              "gridPos": 4,
               "bestLap": "1:48.462",
               "gap": "+29.803",
               "points": 8,
               "status": "finished"
             },
             {
-              "pos": 7,
-              "gridPos": 5,
               "driverId": "d02",
               "teamId": "t-team-pote",
               "classId": "indycar",
+              "pos": 7,
+              "gridPos": 5,
               "bestLap": "1:47.673",
               "gap": "+2 Vlts",
-              "points": 6,
-              "status": "finished"
+              "points": 0,
+              "status": "dnf"
             },
             {
-              "pos": 8,
-              "gridPos": 9,
               "driverId": "d06",
               "teamId": "t-team-colibri",
               "classId": "indycar",
+              "pos": 8,
+              "gridPos": 9,
               "bestLap": "2:13.898",
               "gap": "+5 Vlts",
               "points": 0,
               "status": "dnf"
             },
             {
-              "pos": 1,
-              "gridPos": 12,
               "driverId": "d08",
               "teamId": "t-rusteze",
               "classId": "am",
+              "pos": 1,
+              "gridPos": 12,
               "bestLap": "1:49.518",
               "gap": "—",
               "points": 26,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 13,
               "driverId": "d09",
               "teamId": "",
               "classId": "am",
+              "pos": 2,
+              "gridPos": 13,
               "bestLap": "1:55.428",
               "gap": "+37.549",
               "points": 18,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 14,
               "driverId": "d13",
               "teamId": "",
               "classId": "am",
+              "pos": 3,
+              "gridPos": 14,
               "bestLap": "1:55.536",
               "gap": "+2 Vlts",
-              "points": 15,
-              "status": "finished"
+              "points": 0,
+              "status": "dnf"
             }
           ],
           "laps": [
@@ -5217,110 +5280,110 @@
           },
           "results": [
             {
-              "pos": 1,
-              "gridPos": 7,
-              "driverId": "d01",
-              "teamId": "t-team-simruina",
-              "classId": "indycar",
-              "bestLap": "1:46.301",
-              "gap": "—",
-              "points": 39,
-              "status": "finished"
-            },
-            {
-              "pos": 2,
-              "gridPos": 2,
               "driverId": "d11",
               "teamId": "",
               "classId": "indycar",
+              "pos": 1,
+              "gridPos": 2,
               "bestLap": "1:47.058",
-              "gap": "+0.001",
-              "points": 27,
+              "gap": "—",
+              "points": 37.5,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 4,
+              "driverId": "d01",
+              "teamId": "t-team-simruina",
+              "classId": "indycar",
+              "pos": 2,
+              "gridPos": 7,
+              "bestLap": "1:46.301",
+              "gap": "+0.045",
+              "points": 28.5,
+              "status": "finished"
+            },
+            {
               "driverId": "d04",
               "teamId": "",
               "classId": "indycar",
+              "pos": 3,
+              "gridPos": 4,
               "bestLap": "1:47.537",
-              "gap": "+11.226",
+              "gap": "+11.271",
               "points": 22.5,
               "status": "finished"
             },
             {
-              "pos": 4,
-              "gridPos": 5,
               "driverId": "d26",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 4,
+              "gridPos": 5,
               "bestLap": "1:48.037",
-              "gap": "+29.793",
+              "gap": "+29.838",
               "points": 18,
               "status": "finished"
             },
             {
-              "pos": 5,
-              "gridPos": 3,
               "driverId": "d05",
               "teamId": "t-team-colibri",
               "classId": "indycar",
+              "pos": 5,
+              "gridPos": 3,
               "bestLap": "1:48.410",
-              "gap": "+34.837",
+              "gap": "+34.882",
               "points": 15,
               "status": "finished"
             },
             {
-              "pos": 6,
-              "gridPos": 6,
               "driverId": "d07",
               "teamId": "t-team-pote",
               "classId": "indycar",
+              "pos": 6,
+              "gridPos": 6,
               "bestLap": "1:47.565",
               "gap": "+1 Vlt",
               "points": 12,
               "status": "finished"
             },
             {
-              "pos": 7,
-              "gridPos": 8,
               "driverId": "d02",
               "teamId": "t-team-pote",
               "classId": "indycar",
+              "pos": 7,
+              "gridPos": 8,
               "bestLap": "2:11.877",
               "gap": "+10 Vlts",
               "points": 0,
               "status": "dnf"
             },
             {
-              "pos": 1,
-              "gridPos": 13,
               "driverId": "d09",
               "teamId": "",
               "classId": "am",
+              "pos": 1,
+              "gridPos": 13,
               "bestLap": "1:49.284",
               "gap": "—",
               "points": 37.5,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 14,
               "driverId": "d08",
               "teamId": "t-rusteze",
               "classId": "am",
+              "pos": 2,
+              "gridPos": 14,
               "bestLap": "1:49.006",
               "gap": "+13.414",
               "points": 28.5,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 12,
               "driverId": "d13",
               "teamId": "",
               "classId": "am",
+              "pos": 3,
+              "gridPos": 12,
               "bestLap": "2:02.237",
               "gap": "+8 Vlts",
               "points": 0,
@@ -6771,114 +6834,114 @@
           },
           "results": [
             {
-              "pos": 1,
-              "gridPos": 12,
               "driverId": "d08",
               "teamId": "t-rusteze",
               "classId": "am",
+              "pos": 1,
+              "gridPos": 12,
               "bestLap": "1:23.730",
               "gap": "—",
               "points": 26,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 13,
               "driverId": "d09",
               "teamId": "",
               "classId": "am",
+              "pos": 2,
+              "gridPos": 13,
               "bestLap": "1:29.567",
               "gap": "+1:15.691",
               "points": 18,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 14,
               "driverId": "d24",
               "teamId": "t-art-motorsport",
               "classId": "am",
+              "pos": 3,
+              "gridPos": 14,
               "bestLap": "1:39.633",
               "gap": "+3 Vlts",
-              "points": 15,
-              "status": "finished"
+              "points": 0,
+              "status": "dnf"
             },
             {
-              "pos": 1,
-              "gridPos": 3,
               "driverId": "d04",
               "teamId": "",
               "classId": "indycar",
+              "pos": 1,
+              "gridPos": 3,
               "bestLap": "1:24.058",
               "gap": "—",
               "points": 25,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 5,
               "driverId": "d01",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 2,
+              "gridPos": 5,
               "bestLap": "1:22.677",
               "gap": "+4.983",
               "points": 19,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 4,
               "driverId": "d12",
               "teamId": "t-rusteze",
               "classId": "indycar",
+              "pos": 3,
+              "gridPos": 4,
               "bestLap": "1:24.776",
               "gap": "+21.952",
               "points": 15,
               "status": "finished"
             },
             {
-              "pos": 4,
-              "gridPos": 2,
               "driverId": "d05",
               "teamId": "t-team-colibri",
               "classId": "indycar",
+              "pos": 4,
+              "gridPos": 2,
               "bestLap": "1:27.150",
               "gap": "+37.455",
               "points": 12,
               "status": "finished"
             },
             {
-              "pos": 5,
-              "gridPos": 1,
               "driverId": "d02",
               "teamId": "t-team-pote",
               "classId": "indycar",
+              "pos": 5,
+              "gridPos": 1,
               "bestLap": "1:28.958",
               "gap": "+44.817",
               "points": 10,
               "status": "finished"
             },
             {
-              "pos": 6,
-              "gridPos": 6,
               "driverId": "d26",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 6,
+              "gridPos": 6,
               "bestLap": "1:23.951",
               "gap": "+1 Vlt",
               "points": 8,
               "status": "finished"
             },
             {
-              "pos": 7,
-              "gridPos": 7,
               "driverId": "d06",
               "teamId": "t-team-colibri",
               "classId": "indycar",
+              "pos": 7,
+              "gridPos": 7,
               "bestLap": "1:26.706",
               "gap": "+3 Vlts",
-              "points": 6,
-              "status": "finished"
+              "points": 0,
+              "status": "dnf"
             }
           ],
           "laps": [
@@ -8270,99 +8333,99 @@
           },
           "results": [
             {
-              "pos": 1,
-              "gridPos": 6,
               "driverId": "d01",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 1,
+              "gridPos": 6,
               "bestLap": "1:24.146",
               "gap": "—",
               "points": 37.5,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 7,
               "driverId": "d04",
               "teamId": "",
               "classId": "indycar",
+              "pos": 2,
+              "gridPos": 7,
               "bestLap": "1:22.280",
               "gap": "+7.653",
               "points": 27,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 3,
               "driverId": "d02",
               "teamId": "t-team-pote",
               "classId": "indycar",
+              "pos": 3,
+              "gridPos": 3,
               "bestLap": "1:20.939",
               "gap": "+14.187",
               "points": 24,
               "status": "finished"
             },
             {
-              "pos": 4,
-              "gridPos": 2,
               "driverId": "d26",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 4,
+              "gridPos": 2,
               "bestLap": "1:22.006",
               "gap": "+41.209",
               "points": 18,
               "status": "finished"
             },
             {
-              "pos": 5,
-              "gridPos": 4,
               "driverId": "d05",
               "teamId": "t-team-colibri",
               "classId": "indycar",
+              "pos": 5,
+              "gridPos": 4,
               "bestLap": "1:21.276",
               "gap": "+49.762",
               "points": 15,
               "status": "finished"
             },
             {
-              "pos": 6,
-              "gridPos": 5,
               "driverId": "d12",
               "teamId": "t-rusteze",
               "classId": "indycar",
+              "pos": 6,
+              "gridPos": 5,
               "bestLap": "16666:39.999",
               "gap": "+16 Vlts",
               "points": 0,
               "status": "dnf"
             },
             {
-              "pos": 1,
-              "gridPos": 14,
               "driverId": "d08",
               "teamId": "t-rusteze",
               "classId": "am",
+              "pos": 1,
+              "gridPos": 14,
               "bestLap": "1:21.390",
               "gap": "—",
               "points": 39,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 13,
               "driverId": "d09",
               "teamId": "",
               "classId": "am",
+              "pos": 2,
+              "gridPos": 13,
               "bestLap": "1:22.571",
               "gap": "+1 Vlt",
               "points": 27,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 12,
               "driverId": "d24",
               "teamId": "t-art-motorsport",
               "classId": "am",
+              "pos": 3,
+              "gridPos": 12,
               "bestLap": "16666:39.999",
               "gap": "+15 Vlts",
               "points": 0,
@@ -10411,99 +10474,99 @@
           },
           "results": [
             {
-              "pos": 1,
-              "gridPos": 1,
               "driverId": "d01",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 1,
+              "gridPos": 1,
               "bestLap": "1:43.318",
               "gap": "—",
               "points": 26,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 7,
               "driverId": "d05",
               "teamId": "t-team-colibri",
               "classId": "indycar",
+              "pos": 2,
+              "gridPos": 7,
               "bestLap": "1:46.814",
               "gap": "+17.948",
               "points": 18,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 3,
               "driverId": "d04",
               "teamId": "",
               "classId": "indycar",
+              "pos": 3,
+              "gridPos": 3,
               "bestLap": "1:47.131",
               "gap": "+33.281",
               "points": 15,
               "status": "finished"
             },
             {
-              "pos": 4,
-              "gridPos": 4,
               "driverId": "d07",
               "teamId": "t-team-pote",
               "classId": "indycar",
+              "pos": 4,
+              "gridPos": 4,
               "bestLap": "1:47.826",
               "gap": "+39.036",
               "points": 12,
               "status": "finished"
             },
             {
-              "pos": 5,
-              "gridPos": 2,
               "driverId": "d11",
               "teamId": "",
               "classId": "indycar",
+              "pos": 5,
+              "gridPos": 2,
               "bestLap": "1:47.041",
               "gap": "+54.080",
               "points": 10,
               "status": "finished"
             },
             {
-              "pos": 6,
-              "gridPos": 5,
               "driverId": "d26",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 6,
+              "gridPos": 5,
               "bestLap": "1:50.959",
               "gap": "+59.530",
               "points": 8,
               "status": "finished"
             },
             {
-              "pos": 1,
-              "gridPos": 13,
               "driverId": "d09",
               "teamId": "",
               "classId": "am",
+              "pos": 1,
+              "gridPos": 13,
               "bestLap": "1:49.589",
               "gap": "—",
               "points": 25,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 12,
               "driverId": "d08",
               "teamId": "t-rusteze",
               "classId": "am",
+              "pos": 2,
+              "gridPos": 12,
               "bestLap": "1:48.188",
               "gap": "+4.648",
               "points": 19,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 15,
               "driverId": "d10",
               "teamId": "",
               "classId": "am",
+              "pos": 3,
+              "gridPos": 15,
               "bestLap": "1:55.630",
               "gap": "+1 Vlt",
               "points": 15,
@@ -11413,99 +11476,99 @@
           },
           "results": [
             {
-              "pos": 1,
-              "gridPos": 7,
               "driverId": "d01",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 1,
+              "gridPos": 7,
               "bestLap": "1:43.314",
               "gap": "—",
               "points": 39,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 6,
               "driverId": "d05",
               "teamId": "t-team-colibri",
               "classId": "indycar",
+              "pos": 2,
+              "gridPos": 6,
               "bestLap": "1:45.947",
               "gap": "+20.358",
               "points": 27,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 5,
               "driverId": "d04",
               "teamId": "",
               "classId": "indycar",
+              "pos": 3,
+              "gridPos": 5,
               "bestLap": "1:45.603",
               "gap": "+32.526",
               "points": 22.5,
               "status": "finished"
             },
             {
-              "pos": 4,
-              "gridPos": 3,
               "driverId": "d11",
               "teamId": "",
               "classId": "indycar",
+              "pos": 4,
+              "gridPos": 3,
               "bestLap": "1:45.288",
               "gap": "+49.774",
               "points": 18,
               "status": "finished"
             },
             {
-              "pos": 5,
-              "gridPos": 2,
               "driverId": "d26",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 5,
+              "gridPos": 2,
               "bestLap": "1:47.115",
               "gap": "+1 Vlt",
               "points": 15,
               "status": "finished"
             },
             {
-              "pos": 6,
-              "gridPos": 4,
               "driverId": "d07",
               "teamId": "t-team-pote",
               "classId": "indycar",
+              "pos": 6,
+              "gridPos": 4,
               "bestLap": "1:46.121",
               "gap": "+3 Vlts",
               "points": 12,
               "status": "finished"
             },
             {
-              "pos": 1,
-              "gridPos": 12,
               "driverId": "d09",
               "teamId": "",
               "classId": "am",
+              "pos": 1,
+              "gridPos": 12,
               "bestLap": "1:48.755",
               "gap": "—",
               "points": 37.5,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 13,
               "driverId": "d08",
               "teamId": "t-rusteze",
               "classId": "am",
+              "pos": 2,
+              "gridPos": 13,
               "bestLap": "1:47.728",
               "gap": "+2.868",
               "points": 28.5,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 15,
               "driverId": "d10",
               "teamId": "",
               "classId": "am",
+              "pos": 3,
+              "gridPos": 15,
               "bestLap": "1:52.511",
               "gap": "+6 Vlts",
               "points": 0,
@@ -13141,99 +13204,99 @@
           },
           "results": [
             {
-              "pos": 1,
-              "gridPos": 1,
               "driverId": "d01",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 1,
+              "gridPos": 1,
               "bestLap": "1:09.889",
               "gap": "—",
               "points": 26,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 6,
               "driverId": "d04",
               "teamId": "",
               "classId": "indycar",
+              "pos": 2,
+              "gridPos": 6,
               "bestLap": "1:11.155",
               "gap": "+20.917",
               "points": 18,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 3,
               "driverId": "d02",
               "teamId": "t-team-pote",
               "classId": "indycar",
+              "pos": 3,
+              "gridPos": 3,
               "bestLap": "1:12.205",
               "gap": "+40.411",
               "points": 15,
               "status": "finished"
             },
             {
-              "pos": 4,
-              "gridPos": 2,
               "driverId": "d05",
               "teamId": "t-team-colibri",
               "classId": "indycar",
+              "pos": 4,
+              "gridPos": 2,
               "bestLap": "1:11.882",
               "gap": "+43.390",
               "points": 12,
               "status": "finished"
             },
             {
-              "pos": 5,
-              "gridPos": 5,
               "driverId": "d06",
               "teamId": "t-team-colibri",
               "classId": "indycar",
+              "pos": 5,
+              "gridPos": 5,
               "bestLap": "1:15.050",
               "gap": "+1 Vlt",
               "points": 10,
               "status": "finished"
             },
             {
-              "pos": 6,
-              "gridPos": 4,
               "driverId": "d07",
               "teamId": "t-team-pote",
               "classId": "indycar",
+              "pos": 6,
+              "gridPos": 4,
               "bestLap": "1:12.187",
               "gap": "+1 Vlt",
               "points": 8,
               "status": "finished"
             },
             {
-              "pos": 1,
-              "gridPos": 13,
               "driverId": "d08",
               "teamId": "t-rusteze",
               "classId": "am",
+              "pos": 1,
+              "gridPos": 13,
               "bestLap": "1:11.918",
               "gap": "—",
               "points": 26,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 14,
               "driverId": "d28",
               "teamId": "",
               "classId": "am",
+              "pos": 2,
+              "gridPos": 14,
               "bestLap": "1:13.124",
               "gap": "+13.493",
               "points": 18,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 15,
               "driverId": "d09",
               "teamId": "",
               "classId": "am",
+              "pos": 3,
+              "gridPos": 15,
               "bestLap": "1:15.574",
               "gap": "+1 Vlt",
               "points": 15,
@@ -14526,103 +14589,103 @@
           },
           "results": [
             {
-              "pos": 1,
-              "gridPos": 7,
               "driverId": "d01",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 1,
+              "gridPos": 7,
               "bestLap": "1:10.379",
               "gap": "—",
               "points": 39,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 6,
               "driverId": "d04",
               "teamId": "",
               "classId": "indycar",
+              "pos": 2,
+              "gridPos": 6,
               "bestLap": "1:11.490",
               "gap": "+35.928",
               "points": 27,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 4,
               "driverId": "d05",
               "teamId": "t-team-colibri",
               "classId": "indycar",
+              "pos": 3,
+              "gridPos": 4,
               "bestLap": "1:11.030",
               "gap": "+44.675",
               "points": 22.5,
               "status": "finished"
             },
             {
-              "pos": 4,
-              "gridPos": 3,
               "driverId": "d06",
               "teamId": "t-team-colibri",
               "classId": "indycar",
+              "pos": 4,
+              "gridPos": 3,
               "bestLap": "1:13.749",
               "gap": "+1 Vlt",
               "points": 18,
               "status": "finished"
             },
             {
-              "pos": 5,
-              "gridPos": 5,
               "driverId": "d02",
               "teamId": "t-team-pote",
               "classId": "indycar",
+              "pos": 5,
+              "gridPos": 5,
               "bestLap": "1:11.780",
               "gap": "+12 Vlts",
               "points": 0,
               "status": "dnf"
             },
             {
-              "pos": 6,
-              "gridPos": 2,
               "driverId": "d07",
               "teamId": "t-team-pote",
               "classId": "indycar",
+              "pos": 6,
+              "gridPos": 2,
               "bestLap": "1:12.014",
               "gap": "+14 Vlts",
               "points": 0,
               "status": "dnf"
             },
             {
-              "pos": 1,
-              "gridPos": 13,
               "driverId": "d08",
               "teamId": "t-rusteze",
               "classId": "am",
+              "pos": 1,
+              "gridPos": 13,
               "bestLap": "1:11.428",
               "gap": "—",
               "points": 39,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 14,
               "driverId": "d28",
               "teamId": "",
               "classId": "am",
+              "pos": 2,
+              "gridPos": 14,
               "bestLap": "1:12.203",
               "gap": "+1 Vlt",
               "points": 27,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 15,
               "driverId": "d09",
               "teamId": "",
               "classId": "am",
+              "pos": 3,
+              "gridPos": 15,
               "bestLap": "1:15.464",
               "gap": "+6 Vlts",
-              "points": 22.5,
-              "status": "finished"
+              "points": 0,
+              "status": "dnf"
             }
           ],
           "laps": [
@@ -16849,92 +16912,92 @@
           },
           "results": [
             {
-              "pos": 1,
-              "gridPos": 3,
               "driverId": "d04",
               "teamId": "",
               "classId": "indycar",
+              "pos": 1,
+              "gridPos": 3,
               "bestLap": "1:45.352",
               "gap": "—",
               "points": 25,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 1,
               "driverId": "d01",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 2,
+              "gridPos": 1,
               "bestLap": "1:44.988",
               "gap": "+3.473",
               "points": 19,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 5,
               "driverId": "d02",
               "teamId": "t-team-pote",
               "classId": "indycar",
+              "pos": 3,
+              "gridPos": 5,
               "bestLap": "1:46.160",
               "gap": "+8.645",
               "points": 15,
               "status": "finished"
             },
             {
-              "pos": 4,
-              "gridPos": 4,
               "driverId": "d05",
               "teamId": "t-team-colibri",
               "classId": "indycar",
+              "pos": 4,
+              "gridPos": 4,
               "bestLap": "1:45.802",
               "gap": "+1 Vlt",
               "points": 12,
               "status": "finished"
             },
             {
-              "pos": 5,
-              "gridPos": 2,
               "driverId": "d26",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 5,
+              "gridPos": 2,
               "bestLap": "1:47.011",
               "gap": "+2 Vlts",
-              "points": 10,
-              "status": "finished"
+              "points": 0,
+              "status": "dnf"
             },
             {
-              "pos": 1,
-              "gridPos": 14,
               "driverId": "d08",
               "teamId": "t-rusteze",
               "classId": "am",
+              "pos": 1,
+              "gridPos": 14,
               "bestLap": "1:45.788",
               "gap": "—",
               "points": 25,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 15,
               "driverId": "d09",
               "teamId": "",
               "classId": "am",
+              "pos": 2,
+              "gridPos": 15,
               "bestLap": "1:48.781",
               "gap": "+9.928",
               "points": 18,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 13,
               "driverId": "d28",
               "teamId": "",
               "classId": "am",
+              "pos": 3,
+              "gridPos": 13,
               "bestLap": "1:44.644",
               "gap": "+2 Vlts",
-              "points": 16,
-              "status": "finished"
+              "points": 0,
+              "status": "dnf"
             }
           ],
           "laps": [
@@ -17797,81 +17860,81 @@
           },
           "results": [
             {
-              "pos": 1,
-              "gridPos": 7,
               "driverId": "d08",
               "teamId": "t-rusteze",
               "classId": "am",
+              "pos": 1,
+              "gridPos": 7,
               "bestLap": "1:44.920",
               "gap": "—",
               "points": 39,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 6,
               "driverId": "d09",
               "teamId": "",
               "classId": "am",
+              "pos": 2,
+              "gridPos": 6,
               "bestLap": "1:48.449",
               "gap": "+1 Vlt",
               "points": 27,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 5,
               "driverId": "d28",
               "teamId": "",
               "classId": "am",
+              "pos": 3,
+              "gridPos": 5,
               "bestLap": "1:45.897",
               "gap": "+10 Vlts",
               "points": 0,
               "status": "dnf"
             },
             {
-              "pos": 1,
-              "gridPos": 12,
               "driverId": "d01",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 1,
+              "gridPos": 12,
               "bestLap": "1:43.818",
               "gap": "—",
               "points": 39,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 15,
               "driverId": "d26",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 2,
+              "gridPos": 15,
               "bestLap": "1:45.201",
               "gap": "+1 Vlt",
               "points": 27,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 13,
               "driverId": "d02",
               "teamId": "t-team-pote",
               "classId": "indycar",
+              "pos": 3,
+              "gridPos": 13,
               "bestLap": "1:45.182",
               "gap": "+1 Vlt",
               "points": 22.5,
               "status": "finished"
             },
             {
-              "pos": 4,
-              "gridPos": 11,
               "driverId": "d04",
               "teamId": "",
               "classId": "indycar",
+              "pos": 4,
+              "gridPos": 11,
               "bestLap": "1:45.844",
               "gap": "+4 Vlts",
-              "points": 18,
-              "status": "finished"
+              "points": 0,
+              "status": "dnf"
             }
           ],
           "laps": [
@@ -19306,99 +19369,99 @@
           },
           "results": [
             {
-              "pos": 1,
-              "gridPos": 1,
               "driverId": "d01",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 1,
+              "gridPos": 1,
               "bestLap": "1:07.272",
               "gap": "—",
               "points": 26,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 4,
               "driverId": "d05",
               "teamId": "t-team-colibri",
               "classId": "indycar",
+              "pos": 2,
+              "gridPos": 4,
               "bestLap": "1:08.875",
               "gap": "+10.612",
               "points": 18,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 5,
               "driverId": "d02",
               "teamId": "t-team-pote",
               "classId": "indycar",
+              "pos": 3,
+              "gridPos": 5,
               "bestLap": "1:09.610",
               "gap": "+51.005",
               "points": 15,
               "status": "finished"
             },
             {
-              "pos": 4,
-              "gridPos": 2,
               "driverId": "d04",
               "teamId": "",
               "classId": "indycar",
+              "pos": 4,
+              "gridPos": 2,
               "bestLap": "1:09.069",
               "gap": "+1 Vlt",
               "points": 12,
               "status": "finished"
             },
             {
-              "pos": 5,
-              "gridPos": 3,
               "driverId": "d26",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 5,
+              "gridPos": 3,
               "bestLap": "1:08.251",
               "gap": "+1 Vlt",
               "points": 10,
               "status": "finished"
             },
             {
-              "pos": 1,
-              "gridPos": 14,
               "driverId": "d08",
               "teamId": "t-rusteze",
               "classId": "am",
+              "pos": 1,
+              "gridPos": 14,
               "bestLap": "1:08.192",
               "gap": "—",
               "points": 26,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 15,
               "driverId": "d09",
               "teamId": "",
               "classId": "am",
+              "pos": 2,
+              "gridPos": 15,
               "bestLap": "1:11.544",
               "gap": "+51.972",
               "points": 18,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 13,
               "driverId": "d28",
               "teamId": "",
               "classId": "am",
+              "pos": 3,
+              "gridPos": 13,
               "bestLap": "1:08.962",
               "gap": "+1 Vlt",
               "points": 15,
               "status": "finished"
             },
             {
-              "pos": 4,
-              "gridPos": 16,
               "driverId": "d15",
               "teamId": "",
               "classId": "am",
+              "pos": 4,
+              "gridPos": 16,
               "bestLap": "1:15.997",
               "gap": "+2 Vlts",
               "points": 12,
@@ -20553,99 +20616,99 @@
           },
           "results": [
             {
-              "pos": 1,
-              "gridPos": 5,
               "driverId": "d02",
               "teamId": "t-team-pote",
               "classId": "indycar",
+              "pos": 1,
+              "gridPos": 5,
               "bestLap": "1:08.455",
               "gap": "—",
               "points": 37.5,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 6,
               "driverId": "d05",
               "teamId": "t-team-colibri",
               "classId": "indycar",
+              "pos": 2,
+              "gridPos": 6,
               "bestLap": "1:08.364",
               "gap": "+14.697",
               "points": 27,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 4,
               "driverId": "d04",
               "teamId": "",
               "classId": "indycar",
+              "pos": 3,
+              "gridPos": 4,
               "bestLap": "1:07.647",
               "gap": "+1 Vlt",
               "points": 22.5,
               "status": "finished"
             },
             {
-              "pos": 4,
-              "gridPos": 3,
               "driverId": "d26",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 4,
+              "gridPos": 3,
               "bestLap": "1:08.449",
               "gap": "+2 Vlts",
               "points": 18,
               "status": "finished"
             },
             {
-              "pos": 5,
-              "gridPos": 7,
               "driverId": "d01",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 5,
+              "gridPos": 7,
               "bestLap": "1:07.074",
               "gap": "+4 Vlts",
               "points": 16.5,
               "status": "finished"
             },
             {
-              "pos": 1,
-              "gridPos": 13,
               "driverId": "d08",
               "teamId": "t-rusteze",
               "classId": "am",
+              "pos": 1,
+              "gridPos": 13,
               "bestLap": "1:07.929",
               "gap": "—",
               "points": 39,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 16,
               "driverId": "d15",
               "teamId": "",
               "classId": "am",
+              "pos": 2,
+              "gridPos": 16,
               "bestLap": "1:14.517",
               "gap": "+2 Vlts",
               "points": 27,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 14,
               "driverId": "d09",
               "teamId": "",
               "classId": "am",
+              "pos": 3,
+              "gridPos": 14,
               "bestLap": "1:11.472",
               "gap": "+2 Vlts",
               "points": 22.5,
               "status": "finished"
             },
             {
-              "pos": 4,
-              "gridPos": 15,
               "driverId": "d28",
               "teamId": "",
               "classId": "am",
+              "pos": 4,
+              "gridPos": 15,
               "bestLap": "1:08.043",
               "gap": "+14 Vlts",
               "points": 0,
@@ -22718,77 +22781,77 @@
           },
           "results": [
             {
-              "pos": 1,
-              "gridPos": 12,
               "driverId": "d08",
               "teamId": "t-rusteze",
               "classId": "am",
+              "pos": 1,
+              "gridPos": 12,
               "bestLap": "40.741",
               "gap": "—",
               "points": 26,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 13,
               "driverId": "d09",
               "teamId": "",
               "classId": "am",
+              "pos": 2,
+              "gridPos": 13,
               "bestLap": "41.082",
               "gap": "+2 Vlts",
               "points": 18,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 14,
               "driverId": "d15",
               "teamId": "",
               "classId": "am",
+              "pos": 3,
+              "gridPos": 14,
               "bestLap": "43.876",
               "gap": "+37 Vlts",
               "points": 0,
               "status": "dnf"
             },
             {
-              "pos": 1,
-              "gridPos": 2,
               "driverId": "d01",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 1,
+              "gridPos": 2,
               "bestLap": "40.347",
               "gap": "—",
               "points": 26,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 1,
               "driverId": "d26",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 2,
+              "gridPos": 1,
               "bestLap": "40.524",
               "gap": "+2 Vlts",
               "points": 18,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 3,
               "driverId": "d02",
               "teamId": "t-team-pote",
               "classId": "indycar",
+              "pos": 3,
+              "gridPos": 3,
               "bestLap": "40.433",
               "gap": "+2 Vlts",
               "points": 15,
               "status": "finished"
             },
             {
-              "pos": 4,
-              "gridPos": 4,
               "driverId": "d04",
               "teamId": "",
               "classId": "indycar",
+              "pos": 4,
+              "gridPos": 4,
               "bestLap": "40.666",
               "gap": "+2 Vlts",
               "points": 12,
@@ -27686,88 +27749,88 @@
           },
           "results": [
             {
-              "pos": 1,
-              "gridPos": 3,
               "driverId": "d01",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 1,
+              "gridPos": 3,
               "bestLap": "1:49.362",
               "gap": "—",
               "points": 25,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 2,
               "driverId": "d26",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 2,
+              "gridPos": 2,
               "bestLap": "1:49.008",
               "gap": "+0.712",
               "points": 19,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 1,
               "driverId": "d02",
               "teamId": "t-team-pote",
               "classId": "indycar",
+              "pos": 3,
+              "gridPos": 1,
               "bestLap": "1:49.010",
               "gap": "+26.949",
               "points": 15,
               "status": "finished"
             },
             {
-              "pos": 4,
-              "gridPos": 4,
               "driverId": "d04",
               "teamId": "",
               "classId": "indycar",
+              "pos": 4,
+              "gridPos": 4,
               "bestLap": "1:51.593",
               "gap": "+27.658",
               "points": 12,
               "status": "finished"
             },
             {
-              "pos": 5,
-              "gridPos": 5,
               "driverId": "d06",
               "teamId": "t-team-colibri",
               "classId": "indycar",
+              "pos": 5,
+              "gridPos": 5,
               "bestLap": "1:54.805",
               "gap": "+1 Vlt",
               "points": 10,
               "status": "finished"
             },
             {
-              "pos": 1,
-              "gridPos": 12,
               "driverId": "d28",
               "teamId": "",
               "classId": "am",
+              "pos": 1,
+              "gridPos": 12,
               "bestLap": "1:50.396",
               "gap": "—",
               "points": 25,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 11,
               "driverId": "d08",
               "teamId": "t-rusteze",
               "classId": "am",
+              "pos": 2,
+              "gridPos": 11,
               "bestLap": "1:50.027",
               "gap": "+24.748",
               "points": 19,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 14,
               "driverId": "d09",
               "teamId": "",
               "classId": "am",
+              "pos": 3,
+              "gridPos": 14,
               "bestLap": "1:54.882",
               "gap": "+31.626",
               "points": 15,
@@ -28663,88 +28726,88 @@
           },
           "results": [
             {
-              "pos": 1,
-              "gridPos": 6,
               "driverId": "d26",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 1,
+              "gridPos": 6,
               "bestLap": "1:48.424",
               "gap": "—",
               "points": 39,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 7,
               "driverId": "d01",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 2,
+              "gridPos": 7,
               "bestLap": "1:48.535",
               "gap": "+3.307",
               "points": 27,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 4,
               "driverId": "d04",
               "teamId": "",
               "classId": "indycar",
+              "pos": 3,
+              "gridPos": 4,
               "bestLap": "1:49.948",
               "gap": "+17.310",
               "points": 22.5,
               "status": "finished"
             },
             {
-              "pos": 4,
-              "gridPos": 3,
               "driverId": "d06",
               "teamId": "t-team-colibri",
               "classId": "indycar",
+              "pos": 4,
+              "gridPos": 3,
               "bestLap": "1:52.229",
               "gap": "+1 Vlt",
               "points": 18,
               "status": "finished"
             },
             {
-              "pos": 5,
-              "gridPos": 5,
               "driverId": "d02",
               "teamId": "t-team-pote",
               "classId": "indycar",
+              "pos": 5,
+              "gridPos": 5,
               "bestLap": "1:49.628",
               "gap": "+10 Vlts",
               "points": 0,
               "status": "dnf"
             },
             {
-              "pos": 1,
-              "gridPos": 13,
               "driverId": "d08",
               "teamId": "t-rusteze",
               "classId": "am",
+              "pos": 1,
+              "gridPos": 13,
               "bestLap": "1:49.608",
               "gap": "—",
               "points": 37.5,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 14,
               "driverId": "d09",
               "teamId": "",
               "classId": "am",
+              "pos": 2,
+              "gridPos": 14,
               "bestLap": "1:53.889",
               "gap": "+34.175",
               "points": 27,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 11,
               "driverId": "d28",
               "teamId": "",
               "classId": "am",
+              "pos": 3,
+              "gridPos": 11,
               "bestLap": "1:49.449",
               "gap": "+1 Vlt",
               "points": 24,
@@ -30292,91 +30355,91 @@
           },
           "results": [
             {
-              "pos": 1,
-              "gridPos": 1,
               "driverId": "d01",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 1,
+              "gridPos": 1,
               "bestLap": "1:19.756",
               "gap": "—",
               "points": 26,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 5,
-              "driverId": "d08",
-              "teamId": "t-rusteze",
+              "driverId": "d05",
+              "teamId": "t-team-colibri",
               "classId": "indycar",
-              "bestLap": "1:21.966",
-              "gap": "+22.130",
+              "pos": 2,
+              "gridPos": 3,
+              "bestLap": "1:23.256",
+              "gap": "+46.938",
               "points": 18,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 3,
-              "driverId": "d05",
-              "teamId": "t-team-colibri",
+              "driverId": "d02",
+              "teamId": "t-team-pote",
               "classId": "indycar",
-              "bestLap": "1:23.256",
-              "gap": "+46.938",
+              "pos": 3,
+              "gridPos": 4,
+              "bestLap": "1:21.985",
+              "gap": "+1 Vlt",
               "points": 15,
               "status": "finished"
             },
             {
-              "pos": 4,
-              "gridPos": 4,
-              "driverId": "d02",
-              "teamId": "t-team-pote",
+              "driverId": "d26",
+              "teamId": "t-team-simruina",
               "classId": "indycar",
-              "bestLap": "1:21.985",
+              "pos": 4,
+              "gridPos": 2,
+              "bestLap": "1:20.872",
               "gap": "+1 Vlt",
               "points": 12,
               "status": "finished"
             },
             {
-              "pos": 5,
-              "gridPos": 2,
-              "driverId": "d26",
-              "teamId": "t-team-simruina",
+              "driverId": "d06",
+              "teamId": "t-team-colibri",
               "classId": "indycar",
-              "bestLap": "1:20.872",
-              "gap": "+1 Vlt",
+              "pos": 5,
+              "gridPos": 6,
+              "bestLap": "1:26.077",
+              "gap": "+2 Vlts",
               "points": 10,
               "status": "finished"
             },
             {
-              "pos": 6,
-              "gridPos": 6,
-              "driverId": "d06",
-              "teamId": "t-team-colibri",
-              "classId": "indycar",
-              "bestLap": "1:26.077",
-              "gap": "+2 Vlts",
-              "points": 8,
-              "status": "finished"
-            },
-            {
-              "pos": 1,
-              "gridPos": 12,
-              "driverId": "d28",
-              "teamId": "",
-              "classId": "am",
-              "bestLap": "1:22.760",
-              "gap": "—",
-              "points": 25,
-              "status": "finished"
-            },
-            {
-              "pos": 2,
-              "gridPos": 11,
               "driverId": "d08",
               "teamId": "t-rusteze",
               "classId": "am",
+              "pos": 1,
+              "gridPos": 5,
+              "bestLap": "1:21.966",
+              "gap": "—",
+              "points": 26,
+              "status": "finished"
+            },
+            {
+              "driverId": "d28",
+              "teamId": "",
+              "classId": "am",
+              "pos": 2,
+              "gridPos": 12,
+              "bestLap": "1:22.760",
+              "gap": "+5.854",
+              "points": 18,
+              "status": "finished"
+            },
+            {
+              "driverId": "d08",
+              "teamId": "t-rusteze",
+              "classId": "am",
+              "pos": 3,
+              "gridPos": 11,
               "bestLap": "1:22.024",
-              "gap": "+1.779",
-              "points": 19,
+              "gap": "+7.633",
+              "points": 16,
               "status": "finished"
             }
           ],
@@ -31527,88 +31590,88 @@
           },
           "results": [
             {
-              "pos": 1,
-              "gridPos": 12,
               "driverId": "d08",
               "teamId": "t-rusteze",
               "classId": "am",
+              "pos": 1,
+              "gridPos": 12,
               "bestLap": "1:21.600",
               "gap": "—",
               "points": 39,
               "status": "finished"
             },
             {
+              "driverId": "d08",
+              "teamId": "t-rusteze",
+              "classId": "am",
               "pos": 2,
-              "gridPos": 11,
+              "gridPos": 6,
+              "bestLap": "1:21.519",
+              "gap": "+3 Vlts",
+              "points": 28.5,
+              "status": "finished"
+            },
+            {
               "driverId": "d28",
               "teamId": "",
               "classId": "am",
+              "pos": 3,
+              "gridPos": 11,
               "bestLap": "1:22.385",
               "gap": "+12 Vlts",
               "points": 0,
               "status": "dnf"
             },
             {
-              "pos": 1,
-              "gridPos": 3,
               "driverId": "d26",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 1,
+              "gridPos": 3,
               "bestLap": "1:20.686",
               "gap": "—",
               "points": 37.5,
               "status": "finished"
             },
             {
-              "pos": 2,
-              "gridPos": 7,
               "driverId": "d01",
               "teamId": "t-team-simruina",
               "classId": "indycar",
+              "pos": 2,
+              "gridPos": 7,
               "bestLap": "1:20.066",
               "gap": "+1 Vlt",
               "points": 28.5,
               "status": "finished"
             },
             {
-              "pos": 3,
-              "gridPos": 6,
-              "driverId": "d08",
-              "teamId": "t-rusteze",
-              "classId": "indycar",
-              "bestLap": "1:21.519",
-              "gap": "+3 Vlts",
-              "points": 22.5,
-              "status": "finished"
-            },
-            {
-              "pos": 4,
-              "gridPos": 5,
               "driverId": "d05",
               "teamId": "t-team-colibri",
               "classId": "indycar",
+              "pos": 3,
+              "gridPos": 5,
               "bestLap": "1:22.937",
               "gap": "+11 Vlts",
               "points": 0,
               "status": "dnf"
             },
             {
-              "pos": 5,
-              "gridPos": 2,
               "driverId": "d06",
               "teamId": "t-team-colibri",
               "classId": "indycar",
+              "pos": 4,
+              "gridPos": 2,
               "bestLap": "1:28.441",
               "gap": "+12 Vlts",
               "points": 0,
               "status": "dnf"
             },
             {
-              "pos": 6,
-              "gridPos": 4,
               "driverId": "d02",
               "teamId": "t-team-pote",
               "classId": "indycar",
+              "pos": 5,
+              "gridPos": 4,
               "bestLap": "1:21.428",
               "gap": "+15 Vlts",
               "points": 0,
@@ -33234,5 +33297,15 @@
     ],
     "fastestLapR1": 1,
     "fastestLapR2": 1.5
+  },
+  "minLapsPercent": 0.75,
+  "classOverrides": {
+    "d08": "am",
+    "d09": "am",
+    "d28": "am",
+    "d15": "am",
+    "d10": "am",
+    "d27": "am",
+    "d30": "am"
   }
 }

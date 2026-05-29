@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getChampionship, getStandings, getTeamStandings, listChampionships } from "@/lib/data";
+import { getChampionship, getStandings, getTeamStandings } from "@/lib/data";
 import { TopNav } from "@/components/ui/top-nav";
 import { Glass } from "@/components/ui/glass";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
@@ -17,9 +17,7 @@ import { TextScramble } from "@/components/ui/effects/TextScramble";
 import Link from "next/link";
 import type { StandingsRow, TeamStandingsRow } from "@/lib/types";
 
-export async function generateStaticParams() {
-  return listChampionships().map((c) => ({ id: c.id }));
-}
+export const dynamic = "force-dynamic";
 
 const STANDINGS_COLUMNS = [
   { key: "pos",      label: "POS",       width: 48,  mono: true, accentIfLeader: true },

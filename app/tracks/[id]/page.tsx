@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getTrackDetail, listChampionships } from "@/lib/data";
+import { getTrackDetail } from "@/lib/data";
 import { TopNav } from "@/components/ui/top-nav";
 import { Glass } from "@/components/ui/glass";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
@@ -16,12 +16,7 @@ import { AnimatedNumber } from "@/components/ui/effects/AnimatedNumber";
 import { TextScramble } from "@/components/ui/effects/TextScramble";
 import type { TrackRecord } from "@/lib/types";
 
-export async function generateStaticParams() {
-  const champs = listChampionships();
-  const ids = new Set<string>();
-  champs.forEach((c) => c.rounds.forEach((r) => ids.add(r.track.id)));
-  return [...ids].map((id) => ({ id }));
-}
+export const dynamic = "force-dynamic";
 
 const RECORD_COLS = [
   { key: "classId",    label: "AUTO",    render: (r: TrackRecord) => <span className="chip">{r.carName}</span> },

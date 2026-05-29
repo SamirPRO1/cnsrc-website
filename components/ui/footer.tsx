@@ -62,7 +62,7 @@ export function CNSRCFooter() {
 
       <div className="footer-links" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         <a
-          href="https://discord.gg/cnsrc"
+          href="https://discord.gg/mP7VW7BEvH"
           target="_blank"
           rel="noopener noreferrer"
           style={{

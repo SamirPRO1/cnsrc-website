@@ -357,6 +357,10 @@ export default function RoundDetailPage({
                       }
                       pointsTable={session.type === "race" ? champ?.pointsTable : undefined}
                       isRace2={session.subLabel === "R2"}
+                      penalties={edited.penalties ?? []}
+                      onPenaltiesChange={(penalties) =>
+                        updateSessionEdit(session.id, { penalties })
+                      }
                     />
                   </div>
 

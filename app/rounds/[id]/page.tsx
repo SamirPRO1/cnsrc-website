@@ -14,11 +14,7 @@ import { Reveal } from "@/components/ui/effects/Reveal";
 import { TextScramble } from "@/components/ui/effects/TextScramble";
 import type { Session } from "@/lib/types";
 
-export async function generateStaticParams() {
-  const ids: { id: string }[] = [];
-  for (const c of listChampionships()) for (const r of c.rounds) ids.push({ id: r.id });
-  return ids;
-}
+export const dynamic = "force-dynamic";
 
 type QualiRow = {
   pos: number;
@@ -51,15 +47,6 @@ type TotalRow = {
   total: number;
 };
 
-const SESSION_LINK_STYLE = {
-  fontFamily: "var(--font-display)",
-  fontSize: 11,
-  letterSpacing: "0.18em",
-  color: "var(--accent-red)",
-  textDecoration: "none",
-  padding: "4px 8px",
-  border: "0.5px solid var(--border-accent)",
-} as const;
 
 export default async function RoundPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -234,7 +221,7 @@ export default async function RoundPage({ params }: { params: Promise<{ id: stri
               </div>
             </div>
             {round.youtubeUrl && (
-              <a href={round.youtubeUrl} target="_blank" rel="noopener noreferrer" style={SESSION_LINK_STYLE} className="fx-link-underline">
+              <a href={round.youtubeUrl} target="_blank" rel="noopener noreferrer" className="session-link fx-link-underline">
                 VER EN YOUTUBE →
               </a>
             )}
@@ -248,7 +235,7 @@ export default async function RoundPage({ params }: { params: Promise<{ id: stri
             <SectionHeading
               eyebrow="CLASIFICACIÓN"
               title="Resultados de Qualy"
-              right={qualiSession && <Link href={`/sessions/${qualiSession.id}`} className="fx-link-underline" style={SESSION_LINK_STYLE}>VER SESIÓN →</Link>}
+              right={qualiSession && <Link href={`/sessions/${qualiSession.id}`} className="session-link fx-link-underline">VER SESIÓN →</Link>}
             />
             <Glass cut={18} pad={0}>
               <DataTable
@@ -263,18 +250,13 @@ export default async function RoundPage({ params }: { params: Promise<{ id: stri
 
         {/* R1 + R2 side by side */}
         {(r1Rows.length > 0 || r2Rows.length > 0) && (
-          <div style={{
-            display: "grid",
-            gridTemplateColumns: r1Rows.length > 0 && r2Rows.length > 0 ? "1fr 1fr" : "1fr",
-            gap: 16,
-            marginBottom: 24,
-          }}>
+          <div className={r1Rows.length > 0 && r2Rows.length > 0 ? "races-grid races-grid--two" : "races-grid"} style={{ display: "grid", gap: 16, marginBottom: 24 }}>
             {r1Rows.length > 0 && (
               <Reveal variant="slide-l">
                 <SectionHeading
                   eyebrow="CARRERA 1"
                   title={r1?.subLabel ?? "R1"}
-                  right={r1 && <Link href={`/sessions/${r1.id}`} className="fx-link-underline" style={SESSION_LINK_STYLE}>VER SESIÓN →</Link>}
+                  right={r1 && <Link href={`/sessions/${r1.id}`} className="session-link fx-link-underline">VER SESIÓN →</Link>}
                 />
                 <Glass cut={18} pad={0}>
                   <DataTable
@@ -291,7 +273,7 @@ export default async function RoundPage({ params }: { params: Promise<{ id: stri
                 <SectionHeading
                   eyebrow="CARRERA 2"
                   title={r2?.subLabel ?? "R2"}
-                  right={r2 && <Link href={`/sessions/${r2.id}`} className="fx-link-underline" style={SESSION_LINK_STYLE}>VER SESIÓN →</Link>}
+                  right={r2 && <Link href={`/sessions/${r2.id}`} className="session-link fx-link-underline">VER SESIÓN →</Link>}
                 />
                 <Glass cut={18} pad={0}>
                   <DataTable

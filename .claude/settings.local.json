@@ -76,7 +76,27 @@
       "PowerShell($urls = @\\(\"/\", \"/blog\", \"/admin/blog\", \"/api/admin/blog\"\\); foreach \\($u in $urls\\) { try { $r = Invoke-WebRequest -Uri \"http://localhost:3000$u\" -UseBasicParsing -TimeoutSec 60 -MaximumRedirection 0 -ErrorAction Stop; \"$u $\\($r.StatusCode\\)\" } catch { if \\($_.Exception.Response\\) { \"$u $\\([int]$_.Exception.Response.StatusCode\\)\" } else { \"$u FAIL $\\($_.Exception.Message\\)\" } } })",
       "Bash(node -e \"const d = require\\('./data/cnsrc-s03.json'\\); console.log\\('pointsTable:', JSON.stringify\\(d.pointsTable, null, 2\\)\\); const r2 = d.rounds.find\\(r => r.id === 'cnsrc-s03-r02'\\); if\\(r2\\) { const s = r2.sessions.find\\(s => s.subLabel === 'R2'\\); if\\(s\\) { console.log\\('R2 results:', JSON.stringify\\(s.results.map\\(r => \\({pos:r.pos,driverId:r.driverId,pts:r.points,status:r.status}\\)\\), null, 2\\)\\); } }\")",
       "Bash(ssh ubuntu@pokercubano.com \"cat /home/ubuntu/cnsrc-website/app/api/auth/steam/route.ts && echo '===SPLIT===' && cat /home/ubuntu/cnsrc-website/components/ui/effects/Reveal.tsx && echo '===SPLIT===' && cat /home/ubuntu/cnsrc-website/next.config.ts\")",
-      "Bash(ssh -i \"C:\\\\Users\\\\SamirPRO\\\\.ssh\\\\id_dsa\" ubuntu@pokercubano.com \"cat /home/ubuntu/cnsrc-website/app/api/auth/steam/route.ts && echo '===SPLIT===' && cat /home/ubuntu/cnsrc-website/components/ui/effects/Reveal.tsx && echo '===SPLIT===' && cat /home/ubuntu/cnsrc-website/next.config.ts\")"
+      "Bash(ssh -i \"C:\\\\Users\\\\SamirPRO\\\\.ssh\\\\id_dsa\" ubuntu@pokercubano.com \"cat /home/ubuntu/cnsrc-website/app/api/auth/steam/route.ts && echo '===SPLIT===' && cat /home/ubuntu/cnsrc-website/components/ui/effects/Reveal.tsx && echo '===SPLIT===' && cat /home/ubuntu/cnsrc-website/next.config.ts\")",
+      "Bash(pm2 list *)",
+      "Bash(pm2 logs *)",
+      "Bash(sudo ufw *)",
+      "Bash(node *)",
+      "Bash(grep -E \"^\\(tsx|ts-node|esbuild\\)$\")",
+      "Bash(/home/ubuntu/.nvm/versions/node/v20.20.2/bin/pm2 list *)",
+      "Bash(/home/ubuntu/.nvm/versions/node/v20.20.2/bin/pm2 logs *)",
+      "Bash(/home/ubuntu/.nvm/versions/node/v20.20.2/bin/pm2 restart *)",
+      "Bash(curl -s http://localhost:3000/api/admin/championships/cnsrc-s03)",
+      "Bash(curl -sw \"\\\\nHTTP %{http_code}\\\\n\" http://localhost:3000/api/admin/championships/cnsrc-s03)",
+      "Bash(curl -s http://localhost:3000/championships/cnsrc-s03 -o /tmp/champ.html -w \"%{http_code}\\\\n\")",
+      "Bash(/home/ubuntu/.nvm/versions/node/v20.20.2/bin/pm2 ping *)",
+      "Bash(curl *)",
+      "Bash(npm run *)",
+      "Bash(apt list *)",
+      "Bash(grep -nB2 -A10 \"Failed to write image to cache\" /home/ubuntu/cnsrc-website/node_modules/next/dist/server/image-optimizer.js)",
+      "Bash(grep -nB2 -A4 \"LRUCache\\\\|lru-cache\\\\|.cache.set\" /home/ubuntu/cnsrc-website/node_modules/next/dist/server/image-optimizer.js)",
+      "Bash(awk '{print $5, $9}')",
+      "Bash(git fetch *)",
+      "Bash(git check-ignore *)"
     ]
   }
 }

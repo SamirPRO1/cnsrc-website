@@ -61,10 +61,10 @@ export function Reveal({
   };
 
   // Render via the requested intrinsic tag.
-  const Element = Tag as unknown as keyof React.JSX.IntrinsicElements;
+  const Element = Tag as React.ElementType;
   return (
     <Element
-      ref={ref as React.Ref<HTMLElement>}
+      ref={ref}
       data-fx={variant === "up" ? undefined : variant}
       className={`fx-reveal ${visible ? "is-visible" : ""} ${className}`.trim()}
       style={composed}

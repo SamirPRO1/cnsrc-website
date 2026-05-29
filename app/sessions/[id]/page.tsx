@@ -17,12 +17,7 @@ import { Stagger } from "@/components/ui/effects/Stagger";
 import { TextScramble } from "@/components/ui/effects/TextScramble";
 
 
-export async function generateStaticParams() {
-  const champs = listChampionships();
-  const ids: { id: string }[] = [];
-  for (const c of champs) for (const r of c.rounds) for (const s of r.sessions) ids.push({ id: s.id });
-  return ids;
-}
+export const dynamic = "force-dynamic";
 
 export default async function SessionPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

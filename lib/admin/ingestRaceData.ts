@@ -5,6 +5,7 @@ import type {
   Conditions,
   Session,
   PointsTable,
+  Penalty,
 } from "@/lib/types";
 
 /* ── AC race JSON shapes (subset we need) ────────────────────── */
@@ -122,6 +123,17 @@ export interface IngestOptions {
   pointsTable?: PointsTable;
   /** True if this is the second race of the weekend (R2 — uses 1.5× points). */
   isRace2?: boolean;
+  /** Minimum fraction of winner's laps a driver must complete to score points
+   *  (and avoid DNF). Defaults to 0.75 if omitted. */
+  minLapsPercent?: number;
+  /** Per-driver post-race time penalties (seconds). Added to TotalTime before
+   *  finishing order is computed. Drivers may appear more than once — values
+   *  sum. Persisted on the Session so they survive re-ingestion. */
+  penalties?: Penalty[];
+  /** Per-driver class override (driverId → classId). Wins over the
+   *  AC-classMap mapping when set. Used to force a driver into a specific
+   *  championship class regardless of which AC class they raced in. */
+  classOverrides?: Record<string, string>;
 }
 
 export interface IngestedSessionData {
@@ -231,7 +243,18 @@ export function ingestRaceResults(
 ): Result[] {
   const isRace = race.Type === "RACE";
   const isQualifying = race.Type === "QUALIFY";
-  const { guidMap, classMap, pointsTable, isRace2 = false } = opts;
+  const { guidMap, classMap, pointsTable, isRace2 = false, minLapsPercent = 0.75 } = opts;
+  const minLapsFrac = Math.min(1, Math.max(0, minLapsPercent));
+
+  // Sum penalty seconds per driver — applied to TotalTime before sorting.
+  const penaltyMsByDriver = new Map<string, number>();
+  for (const p of opts.penalties ?? []) {
+    if (!p.driverId || !(p.seconds > 0)) continue;
+    penaltyMsByDriver.set(
+      p.driverId,
+      (penaltyMsByDriver.get(p.driverId) ?? 0) + p.seconds * 1000,
+    );
+  }
 
   // Group race results by class
   const byClass = new Map<
@@ -249,10 +272,24 @@ export function ingestRaceResults(
     const normClass = classMap[r.ClassID] ?? r.ClassID;
     const teamId = resolveTeamId(car, driverId, opts);
 
-    const arr = byClass.get(normClass);
-    const enriched = { ...r, carRef: car, driverId, teamId };
+    // Override the AC-derived class when an admin has reassigned this
+    // driver in the championship config (e.g. PRO → AM). Otherwise fall
+    // back to the class-uuid map.
+    const finalClass = opts.classOverrides?.[driverId] ?? normClass;
+    const arr = byClass.get(finalClass);
+    const penaltyMs = penaltyMsByDriver.get(driverId) ?? 0;
+    const enriched = {
+      ...r,
+      carRef: car,
+      driverId,
+      teamId,
+      // TotalTime is what we sort + compute gaps from. Adding penalty time
+      // here cascades into pos, gap, and points without further changes.
+      TotalTime: r.TotalTime > 0 ? r.TotalTime + penaltyMs : r.TotalTime,
+      penaltyMs,
+    };
     if (arr) arr.push(enriched);
-    else byClass.set(normClass, [enriched]);
+    else byClass.set(finalClass, [enriched]);
   }
 
   const out: Result[] = [];
@@ -307,7 +344,7 @@ export function ingestRaceResults(
     entries.forEach((e, i) => {
       const pos = i + 1;
       const isDnf =
-        e.Disqualified || (winnerLaps > 1 && e.NumLaps < winnerLaps * 0.6);
+        e.Disqualified || (winnerLaps > 1 && e.NumLaps < winnerLaps * minLapsFrac);
       const isFl = !!fastest && e.driverId === fastest.driverId;
 
       let gap: string;

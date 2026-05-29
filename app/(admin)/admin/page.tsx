@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { useQuery } from "@/lib/admin/use-api";
 import type { Driver, Team, TrackRef } from "@/lib/types";
 
@@ -18,6 +19,44 @@ export default function AdminDashboard() {
   const { data: teams } = useQuery<Team[]>("/api/admin/teams");
   const { data: tracks } = useQuery<TrackRef[]>("/api/admin/tracks");
   const { data: champs } = useQuery<ChampSummary[]>("/api/admin/championships");
+
+  const [restarting, setRestarting] = useState(false);
+  const [restartMsg, setRestartMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  async function handleRestart() {
+    setRestarting(true);
+    setRestartMsg(null);
+    try {
+      const res = await fetch("/api/admin/restart", { method: "POST" });
+      if (!res.ok) {
+        const body = await res.json() as { error?: string };
+        setRestartMsg({ ok: false, text: body.error ?? "Error desconocido" });
+        setRestarting(false);
+        return;
+      }
+    } catch {
+      setRestartMsg({ ok: false, text: "No se pudo conectar con el servidor." });
+      setRestarting(false);
+      return;
+    }
+    // Restart was scheduled. The process will go down briefly; poll a public
+    // endpoint until it answers again.
+    setRestartMsg({ ok: true, text: "Reiniciando…" });
+    const start = Date.now();
+    while (Date.now() - start < 30_000) {
+      await new Promise((r) => setTimeout(r, 1000));
+      try {
+        const ping = await fetch("/api/auth/me", { cache: "no-store" });
+        if (ping.ok) {
+          setRestartMsg({ ok: true, text: "Servidor reiniciado correctamente." });
+          setRestarting(false);
+          return;
+        }
+      } catch { /* still down */ }
+    }
+    setRestartMsg({ ok: false, text: "El servidor no respondió tras 30s." });
+    setRestarting(false);
+  }
 
   const stats = [
     {
@@ -104,7 +143,7 @@ export default function AdminDashboard() {
       )}
 
       {/* Quick links */}
-      <div className="glass" style={{ padding: 24 }}>
+      <div className="glass" style={{ padding: 24, marginBottom: 24 }}>
         <div className="label" style={{ marginBottom: 12 }}>
           Acceso rapido
         </div>
@@ -132,6 +171,38 @@ export default function AdminDashboard() {
               {link.label} &rarr;
             </Link>
           ))}
+        </div>
+      </div>
+
+      {/* Server restart */}
+      <div className="glass" style={{ padding: 24 }}>
+        <div className="label" style={{ marginBottom: 8 }}>Servidor</div>
+        <div style={{ fontSize: 13, color: "var(--text-tertiary)", marginBottom: 16 }}>
+          Reinicia el proceso para aplicar datos nuevos ingresados sin necesidad de hacer un rebuild.
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <button
+            onClick={handleRestart}
+            disabled={restarting}
+            style={{
+              padding: "8px 20px",
+              background: restarting ? "var(--bg-surface)" : "var(--accent-red)",
+              color: restarting ? "var(--text-tertiary)" : "#fff",
+              border: "none",
+              fontSize: 13,
+              fontFamily: "var(--font-display)",
+              letterSpacing: "0.1em",
+              cursor: restarting ? "not-allowed" : "pointer",
+              transition: "all 150ms",
+            }}
+          >
+            {restarting ? "REINICIANDO…" : "REINICIAR SERVIDOR"}
+          </button>
+          {restartMsg && (
+            <span style={{ fontSize: 13, color: restartMsg.ok ? "var(--status-success)" : "var(--accent-red)" }}>
+              {restartMsg.text}
+            </span>
+          )}
         </div>
       </div>
     </div>

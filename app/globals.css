@@ -590,7 +590,7 @@ body {
 }
 .home-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(200px, 260px);
+  grid-template-columns: 1fr;
   gap: 10px;
   padding: 0 12px;
   align-items: start;
@@ -698,4 +698,21 @@ body {
   .home-result-grid { grid-template-columns: 1fr 280px; }
   .home-rounds-grid { grid-template-columns: repeat(10, 1fr); }
   .home-section-pad { padding-left: 24px; padding-right: 24px; }
+  .races-grid--two { grid-template-columns: 1fr 1fr; }
+}
+
+.races-grid { grid-template-columns: 1fr; }
+
+.session-link {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: var(--accent-red);
+  text-decoration: none;
+  padding: 8px 14px;
+  border: 0.5px solid var(--border-accent);
+  display: inline-block;
+}
+@media (min-width: 768px) {
+  .session-link { font-size: 11px; padding: 4px 8px; }
 }
