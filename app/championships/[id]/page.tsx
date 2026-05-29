@@ -122,6 +122,11 @@ export default async function ChampionshipPage({ params }: { params: Promise<{ i
                 <Glass cut={18} pad={0}>
                   <DataTable columns={STANDINGS_COLUMNS} rows={cs.rows} leaderRowIndex={0} rowBg={classRowBg} />
                 </Glass>
+                {(champ.dropRaces ?? 0) > 0 && (
+                  <div className="label" style={{ color: "var(--text-tertiary)", marginTop: 6, textAlign: "right" }}>
+                    Puntos finales descartando las {champ.dropRaces} peor{champ.dropRaces === 1 ? "" : "es"} ronda{champ.dropRaces === 1 ? "" : "s"} de cada piloto
+                  </div>
+                )}
               </div>
             ))}
           </Reveal>

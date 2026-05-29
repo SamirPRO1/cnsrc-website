@@ -110,6 +110,11 @@ export const ChampionshipSchema = z.object({
    *  results are grouped/sorted. Use when an admin decides a driver competes in
    *  a different class than the AC race file declares (e.g. PRO → AM). */
   classOverrides: z.record(z.string(), z.string()).optional().default({}),
+  /** Number of worst per-round point totals to drop from each driver's
+   *  championship total. A "round" is the sum of all race sessions in that
+   *  round. 0 disables the feature. Only points are affected — wins, podiums,
+   *  poles, fastest laps and DNFs are still counted from every race. */
+  dropRaces: z.number().int().min(0).optional().default(0),
 });
 
 export const DriverSchema = z.object({

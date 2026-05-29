@@ -183,6 +183,9 @@ export default function ChampionshipDetailPage({
             <span style={{ color: "var(--text-tertiary)" }}>
               Mín. distancia para puntos: {Math.round(((champ.minLapsPercent ?? 0.75)) * 100)}%
             </span>
+            <span style={{ color: (champ.dropRaces ?? 0) > 0 ? "var(--status-success)" : "var(--text-tertiary)" }}>
+              Descartes: {champ.dropRaces ?? 0}
+            </span>
           </div>
         )}
         {editingMeta && (
@@ -240,6 +243,26 @@ export default function ChampionshipDetailPage({
               </AdminFormField>
               <span style={{ color: "var(--text-tertiary)", fontSize: 11, paddingBottom: 8 }}>
                 Pilotos que completen menos del % de vueltas del ganador serán DNF y no recibirán puntos. Se aplica al ingerir resultados.
+              </span>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "200px 1fr", gap: 12, alignItems: "end", marginBottom: 12 }}>
+              <AdminFormField label="Descartes (rondas)">
+                <input
+                  style={{ ...INPUT_STYLE, fontFamily: "var(--font-mono)", textAlign: "right" }}
+                  type="number"
+                  min={0}
+                  max={champ.rounds.length}
+                  step={1}
+                  value={champ.dropRaces ?? 0}
+                  onChange={(e) => {
+                    const n = Math.max(0, Math.min(champ.rounds.length, parseInt(e.target.value) || 0));
+                    champ.dropRaces = n;
+                    refetch();
+                  }}
+                />
+              </AdminFormField>
+              <span style={{ color: "var(--text-tertiary)", fontSize: 11, paddingBottom: 8 }}>
+                Nº de peores rondas que se descartan del total de cada piloto. Una "ronda" suma todas las carreras del fin de semana. 0 desactiva. Sólo afecta a los puntos — victorias, podios y poles se cuentan en todas las carreras.
               </span>
             </div>
             <AdminButton onClick={handleSaveMeta} disabled={saving}>

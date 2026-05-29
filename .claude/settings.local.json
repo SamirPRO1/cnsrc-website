@@ -96,7 +96,11 @@
       "Bash(grep -nB2 -A4 \"LRUCache\\\\|lru-cache\\\\|.cache.set\" /home/ubuntu/cnsrc-website/node_modules/next/dist/server/image-optimizer.js)",
       "Bash(awk '{print $5, $9}')",
       "Bash(git fetch *)",
-      "Bash(git check-ignore *)"
+      "Bash(git check-ignore *)",
+      "Bash(git -c user.name=SamirPRO -c user.email=samir.kaddoura@gmail.com commit -m ' *)",
+      "Bash(gh auth *)",
+      "Bash(npx tsx -e ' *)",
+      "Bash(git -c user.name='SamirPRO' -c user.email='samir.kaddoura@gmail.com' commit -m \"dropraces added\")"
     ]
   }
 }
