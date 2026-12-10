@@ -39,7 +39,7 @@ export async function GET(request: Request) {
     const token = await encodeSession({ guid, driverId, isAdmin });
     cookieStore.set(COOKIE_NAME, token, {
       httpOnly: true,
-      secure: false,
+      secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
       expires: expiresAt,
       path: "/",
@@ -50,7 +50,7 @@ export async function GET(request: Request) {
   // New user — store GUID in a short-lived pending cookie, redirect to registration
   cookieStore.set(PENDING_COOKIE, guid, {
     httpOnly: true,
-    secure: false,
+    secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     maxAge: 60 * 15, // 15 minutes to complete registration
     path: "/",
