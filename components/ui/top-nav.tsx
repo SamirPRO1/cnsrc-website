@@ -60,7 +60,15 @@ export function TopNav() {
   const isLoggedIn = auth && auth !== "loading";
 
   return (
-    <nav className="topnav">
+    <>
+      <div className="topnav-announcement" role="region" aria-label="Anuncio de campeonato">
+        <Link href="/fia-f4-2027" className="topnav-announcement-link pulse">
+          <span className="topnav-announcement-tag">NUEVO</span>
+          <span>CAMPEONATO iRACING 2027</span>
+          <span aria-hidden="true">↗</span>
+        </Link>
+      </div>
+      <nav className="topnav">
       <Link href="/" style={{ textDecoration: "none" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           <Image src="/sponsors/cnsrc.png" alt="CNSRC" width={120} height={32} style={{ objectFit: "contain", width: "auto", height: 32 }} />
@@ -205,7 +213,8 @@ export function TopNav() {
           </div>
         )}
       </div>
-    </nav>
+      </nav>
+    </>
   );
 }
 

@@ -560,6 +560,42 @@ body {
 /* ── Responsive layout classes ────────────────────────────────── */
 
 /* TopNav */
+.topnav-announcement {
+  display: flex;
+  justify-content: center;
+  padding: 6px 12px;
+  border-bottom: 1px solid rgba(228, 23, 61, 0.2);
+  background: linear-gradient(90deg, rgba(228, 23, 61, 0.05), rgba(228, 23, 61, 0.13), rgba(228, 23, 61, 0.05));
+}
+.topnav-announcement-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 5px 12px;
+  border: 1px solid var(--border-accent);
+  background: rgba(228, 23, 61, 0.12);
+  color: var(--text-primary);
+  text-decoration: none;
+  text-align: center;
+  font: 600 11px var(--font-display);
+  letter-spacing: 0.16em;
+}
+.topnav-announcement-link:hover {
+  border-color: var(--accent-red);
+  background: rgba(228, 23, 61, 0.22);
+}
+.topnav-announcement-tag {
+  padding: 2px 5px;
+  background: var(--accent-red);
+  color: #fff;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+@media (max-width: 480px) {
+  .topnav-announcement-link { gap: 7px; padding: 5px 8px; font-size: 10px; letter-spacing: 0.1em; }
+}
+
 .topnav {
   display: flex;
   align-items: center;

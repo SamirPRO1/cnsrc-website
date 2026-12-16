@@ -97,7 +97,7 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
             <Stagger style={{ display: "flex", gap: 20, flexShrink: 0, alignItems: "flex-end" }}>
               {[
                 { label: "AIRE",  value: `${session.conditions.airTemp}°C` },
-                { label: "PISTA", value: `${session.conditions.trackTemp}°C` },
+                { label: "PISTA", value: session.conditions.trackTemp === undefined ? "—" : `${session.conditions.trackTemp}°C` },
                 { label: "CLIMA", value: session.conditions.weather },
               ].map((c) => (
                 <div key={c.label} style={{ display: "flex", flexDirection: "column", gap: 3, alignItems: "flex-end" }}>

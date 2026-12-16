@@ -282,3 +282,23 @@ The raw file stays untouched — derived values can always be recomputed by re-i
 - `ContributedToFastestLap` is per-driver, not per-session. Don't trust it for the race FL.
 - All laps share identical `Conditions` in the sample — confirm whether dynamic weather sessions vary this per-lap before building weather-evolution charts.
 - `SpeedTrapHits` is `null` in every lap — speed-trap data isn't enabled on the server. If it gets enabled, expect an array of `{ position, speed }` points.
+
+---
+
+## iRacing `event_result` format
+
+iRacing event files use an envelope with `type: "event_result"` and a nested `data` object. A single file can contain the whole event in `data.session_results[]`. The admin round page imports one file for an iRacing championship and maps these source sessions:
+
+| iRacing session | CNSRC session |
+|-----------------|---------------|
+| `PRACTICE`      | Practice      |
+| `QUALIFY`       | Qualifying    |
+| `HEAT 1`        | R1            |
+| `FEATURE`       | R2            |
+| `WARMUP`        | Discarded     |
+
+The importer reads each session's `results[]`. It matches drivers first against all iRacing customer IDs saved on the driver profile, then by a unique normalized driver-name match. When a driver is still unmatched, the admin can assign that event entry to an existing driver profile; the source customer ID is added to that profile for future imports. A unique name match also adds the ID. It maps `car_class_id` using the class's optional iRacing class ID, a class-label match, or the sole championship class. Configure the external class ID for each class when importing multiclass events.
+
+`finish_position_in_class` and `starting_position_in_class` are converted from zero-based to CNSRC's one-based positions. Best-lap and interval values in the supplied event sample are 1/10,000-second ticks and are converted to the website's time strings. Championship points are calculated from the CNSRC points table; iRacing's `champ_points` are not used.
+
+This event-result format does not include per-lap records or detailed collision events. The importer stores an empty lap and incident list for each imported session; it does not invent those values. It imports the available summary weather, but track temperature is unavailable and shown as unknown.

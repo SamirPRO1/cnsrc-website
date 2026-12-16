@@ -10,6 +10,7 @@ import AdminDialog from "@/components/admin/admin-dialog";
 import ResultsEditor from "@/components/admin/results-editor";
 import IncidentsEditor from "@/components/admin/incidents-editor";
 import RaceDataPanel from "@/components/admin/race-data-panel";
+import IRacingEventPanel from "@/components/admin/iracing-event-panel";
 
 export default function RoundDetailPage({
   params,
@@ -164,6 +165,15 @@ export default function RoundDetailPage({
         </div>
       </div>
 
+      {champ?.simulator === "iracing" && (
+        <IRacingEventPanel
+          championshipId={id}
+          roundId={roundId}
+          currentFile={round.eventResultFile}
+          onIngested={refetch}
+        />
+      )}
+
       {/* Sessions */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
         <h2 className="display" style={{ fontSize: 20, margin: 0 }}>
@@ -261,7 +271,7 @@ export default function RoundDetailPage({
                   }}
                 >
                   {/* Race data ingestion (race and qualifying sessions) */}
-                  {(session.type === "race" || session.type === "qualifying") && (
+                  {(session.type === "race" || session.type === "qualifying") && champ?.simulator !== "iracing" && (
                     <div style={{ marginTop: 16 }}>
                       <RaceDataPanel
                         championshipId={id}
@@ -299,12 +309,12 @@ export default function RoundDetailPage({
                         <input
                           style={INPUT_STYLE}
                           type="number"
-                          value={edited.conditions.trackTemp}
+                          value={edited.conditions.trackTemp ?? ""}
                           onChange={(e) =>
                             updateSessionEdit(session.id, {
                               conditions: {
                                 ...edited.conditions,
-                                trackTemp: +e.target.value,
+                                trackTemp: e.target.value === "" ? undefined : +e.target.value,
                               },
                             })
                           }

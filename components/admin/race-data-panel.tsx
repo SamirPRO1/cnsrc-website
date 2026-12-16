@@ -53,6 +53,7 @@ export default function RaceDataPanel({
   }, [selected]);
 
   const filteredFiles = files?.filter((f) => {
+    if (f.format === "iracing") return false;
     const q = query.toLowerCase();
     return (
       f.filename.toLowerCase().includes(q) ||

@@ -8,6 +8,8 @@ interface Props {
   title: string;
   message: string;
   confirmLabel?: string;
+  busy?: boolean;
+  error?: string;
   onConfirm: () => void;
   onCancel: () => void;
 }
@@ -17,6 +19,8 @@ export default function AdminDialog({
   title,
   message,
   confirmLabel = "Eliminar",
+  busy = false,
+  error,
   onConfirm,
   onCancel,
 }: Props) {
@@ -33,6 +37,13 @@ export default function AdminDialog({
     <dialog
       ref={ref}
       onClose={onCancel}
+      onCancel={(event) => {
+        if (busy) {
+          event.preventDefault();
+          return;
+        }
+        onCancel();
+      }}
       style={{
         position: "fixed",
         inset: 0,
@@ -55,11 +66,16 @@ export default function AdminDialog({
       <p style={{ fontSize: 14, color: "var(--text-secondary)", marginBottom: 24 }}>
         {message}
       </p>
+      {error && (
+        <p style={{ fontSize: 12, color: "var(--status-danger)", margin: "-12px 0 20px" }}>
+          {error}
+        </p>
+      )}
       <div style={{ display: "flex", gap: 12, justifyContent: "flex-end" }}>
-        <AdminButton variant="secondary" onClick={onCancel}>
+        <AdminButton variant="secondary" onClick={onCancel} disabled={busy}>
           Cancelar
         </AdminButton>
-        <AdminButton variant="danger" onClick={onConfirm}>
+        <AdminButton variant="danger" onClick={onConfirm} disabled={busy}>
           {confirmLabel}
         </AdminButton>
       </div>

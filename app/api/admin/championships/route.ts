@@ -20,6 +20,12 @@ export async function POST(request: Request) {
   if (!result.success) {
     return Response.json({ errors: result.error.issues }, { status: 400 });
   }
+  if (!/^cnsrc-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(result.data.id)) {
+    return Response.json(
+      { error: "El ID debe empezar con cnsrc- y usar solo letras, numeros y guiones" },
+      { status: 400 },
+    );
+  }
   const ids = listChampionshipIds();
   if (ids.includes(result.data.id)) {
     return Response.json({ error: "ID ya existe" }, { status: 409 });

@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const ConditionsSchema = z.object({
   airTemp: z.number(),
-  trackTemp: z.number(),
+  trackTemp: z.number().optional(),
   weather: z.string(),
   windKph: z.number().optional(),
 });
@@ -11,6 +11,8 @@ export const ClassDefSchema = z.object({
   id: z.string(),
   label: z.string(),
   car: z.string(),
+  /** iRacing car_class_id used to map multiclass event results. */
+  iracingClassId: z.string().optional(),
 });
 
 export const ResultSchema = z.object({
@@ -84,6 +86,8 @@ export const RoundSchema = z.object({
   sessions: z.array(SessionSchema),
   status: z.enum(["upcoming", "live", "done"]),
   youtubeUrl: z.string().optional(),
+  /** Single whole-event results file used by the iRacing importer. */
+  eventResultFile: z.string().optional(),
 });
 
 export const PointsTableSchema = z.object({
@@ -101,6 +105,7 @@ export const ChampionshipSchema = z.object({
   classes: z.array(ClassDefSchema),
   rounds: z.array(RoundSchema),
   status: z.enum(["upcoming", "live", "complete"]),
+  simulator: z.enum(["assetto-corsa", "iracing"]).default("assetto-corsa"),
   pointsTable: PointsTableSchema.optional(),
   teamPoints: z.boolean().optional().default(false),
   /** Minimum fraction of winner's laps a driver must complete to score points
@@ -128,6 +133,9 @@ export const DriverSchema = z.object({
   picture: z.string().optional(),
   description: z.string().optional(),
   guids: z.array(z.string()).optional().default([]),
+  iracingCustomerIds: z.array(z.string()).optional().default([]),
+  /** Legacy single-ID field retained for existing driver data during migration. */
+  iracingCustomerId: z.string().optional(),
 });
 
 export const TeamSchema = z.object({
@@ -189,6 +197,15 @@ export type Driver         = z.infer<typeof DriverSchema>;
 export type Team           = z.infer<typeof TeamSchema>;
 export type BlogPost       = z.infer<typeof BlogPostSchema>;
 export type StandingsRow   = z.infer<typeof StandingsRowSchema>;
+
+export function getIRacingCustomerIds(
+  driver: Pick<Driver, "iracingCustomerIds" | "iracingCustomerId">,
+): string[] {
+  return [...new Set([
+    ...(driver.iracingCustomerIds ?? []),
+    ...(driver.iracingCustomerId ? [driver.iracingCustomerId] : []),
+  ].map((id) => id.trim()).filter(Boolean))];
+}
 
 export interface DriverSeasonStats {
   driverId: string;

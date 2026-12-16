@@ -370,7 +370,7 @@ export default async function HomePage() {
                 <div className="label">DATOS DE SESIÓN</div>
                 {[
                   ["CIRCUITO",   `${latestRound!.track.name} · ${latestRound!.track.lengthKm} km`],
-                  ["CLIMA",      `${latestSession.conditions.weather} · ${latestSession.conditions.airTemp}°C / ${latestSession.conditions.trackTemp}°C`],
+                  ["CLIMA",      `${latestSession.conditions.weather} · ${latestSession.conditions.airTemp}°C / ${latestSession.conditions.trackTemp == null ? "—" : `${latestSession.conditions.trackTemp}°C`}`],
                   ["PILOTOS",    String(latestSession.results.length)],
                   ["INCIDENTES", String(latestSession.incidents.length)],
                 ].map(([k, v]) => (

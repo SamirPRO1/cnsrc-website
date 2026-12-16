@@ -9,6 +9,7 @@ export interface RaceFileMeta {
   filename: string;
   sizeKb: number;
   modifiedAt: string;
+  format?: "assetto-corsa" | "iracing";
   trackName?: string;
   eventName?: string;
   date?: string;
@@ -37,12 +38,28 @@ export function listRaceFiles(): RaceFileMeta[] {
       };
       try {
         const raw = JSON.parse(fs.readFileSync(full, "utf-8"));
-        meta.trackName = raw.TrackName;
-        meta.eventName = raw.EventName;
-        meta.date = raw.Date;
-        meta.laps = raw.SessionConfig?.laps;
-        meta.cars = raw.Cars?.length;
-        meta.resultCount = raw.Result?.length;
+        if (raw.type === "event_result" && raw.data) {
+          const event = raw.data;
+          const feature = event.session_results?.find(
+            (session: { simsession_name?: string; results?: unknown[] }) =>
+              session.simsession_name?.toUpperCase() === "FEATURE",
+          );
+          meta.format = "iracing";
+          meta.trackName = event.track?.track_name;
+          meta.eventName = event.session_name || event.series_name;
+          meta.date = event.start_time;
+          meta.laps = event.event_laps_complete;
+          meta.cars = event.num_drivers;
+          meta.resultCount = feature?.results?.length ?? event.num_drivers;
+        } else {
+          meta.format = "assetto-corsa";
+          meta.trackName = raw.TrackName;
+          meta.eventName = raw.EventName;
+          meta.date = raw.Date;
+          meta.laps = raw.SessionConfig?.laps;
+          meta.cars = raw.Cars?.length;
+          meta.resultCount = raw.Result?.length;
+        }
       } catch {
         /* skip parse errors */
       }

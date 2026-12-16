@@ -16,13 +16,27 @@ interface Store {
 }
 
 let _store: Store | null = null;
+let _storeSignature: string | null = null;
+
+function getChampionshipFilesSignature(): string {
+  const dataDir = path.join(process.cwd(), "data");
+  return fs
+    .readdirSync(dataDir)
+    .filter((file) => file.startsWith("cnsrc-") && file.endsWith(".json"))
+    .sort()
+    .map((file) => {
+      const stats = fs.statSync(path.join(dataDir, file));
+      return `${file}:${stats.mtimeMs}:${stats.size}`;
+    })
+    .join("|");
+}
 
 function buildStore(): Store {
-  const RAW_CHAMPIONSHIPS: unknown[] = [
-    readJson("cnsrc-s01.json"),
-    readJson("cnsrc-s02.json"),
-    readJson("cnsrc-s03.json"),
-  ];
+  const dataDir = path.join(process.cwd(), "data");
+  const RAW_CHAMPIONSHIPS: unknown[] = fs
+    .readdirSync(dataDir)
+    .filter((file) => file.startsWith("cnsrc-") && file.endsWith(".json"))
+    .map((file) => JSON.parse(fs.readFileSync(path.join(dataDir, file), "utf-8")));
   const RAW_REGISTRY = readJson<{ drivers: Driver[]; teams: Team[] }>("drivers.json");
   const RAW_TRACKS = readJson<{ tracks: TrackRef[] }>("tracks.json");
 
@@ -59,8 +73,18 @@ function buildStore(): Store {
 }
 
 function getStore(): Store {
-  if (!_store) _store = buildStore();
+  const signature = getChampionshipFilesSignature();
+  if (!_store || signature !== _storeSignature) {
+    _store = buildStore();
+    _storeSignature = signature;
+  }
   return _store;
+}
+
+/** Clear the in-memory snapshot after admin writes championship data. */
+export function invalidateStore(): void {
+  _store = null;
+  _storeSignature = null;
 }
 
 export function listChampionships(): Championship[] {

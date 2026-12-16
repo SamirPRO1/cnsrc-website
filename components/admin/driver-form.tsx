@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Driver, Team } from "@/lib/types";
+import { getIRacingCustomerIds, type Driver, type Team } from "@/lib/types";
 import AdminFormField, { INPUT_STYLE, SELECT_STYLE } from "./admin-form-field";
 import AdminButton from "./admin-button";
 
@@ -23,11 +23,19 @@ const EMPTY: Driver = {
   joined: "",
   picture: "",
   guids: [],
+  iracingCustomerIds: [],
 };
 
 export default function DriverForm({ initial, teams, onSave, onCancel, saving }: Props) {
-  const [form, setForm] = useState<Driver>({ ...EMPTY, ...initial, guids: initial?.guids ?? [] });
+  const [form, setForm] = useState<Driver>({
+    ...EMPTY,
+    ...initial,
+    guids: initial?.guids ?? [],
+    iracingCustomerIds: initial ? getIRacingCustomerIds(initial) : [],
+    iracingCustomerId: undefined,
+  });
   const [newGuid, setNewGuid] = useState("");
+  const [newIRacingCustomerId, setNewIRacingCustomerId] = useState("");
   const isNew = !initial;
 
   const set = <K extends keyof Driver>(k: K, v: Driver[K]) =>
@@ -42,6 +50,17 @@ export default function DriverForm({ initial, teams, onSave, onCancel, saving }:
 
   const removeGuid = (guid: string) =>
     set("guids", form.guids!.filter((g) => g !== guid));
+
+  const addIRacingCustomerId = () => {
+    const customerId = newIRacingCustomerId.trim();
+    const currentIds = getIRacingCustomerIds(form);
+    if (!customerId || currentIds.includes(customerId)) return;
+    set("iracingCustomerIds", [...currentIds, customerId]);
+    setNewIRacingCustomerId("");
+  };
+
+  const removeIRacingCustomerId = (customerId: string) =>
+    set("iracingCustomerIds", getIRacingCustomerIds(form).filter((id) => id !== customerId));
 
   return (
     <div
@@ -110,6 +129,46 @@ export default function DriverForm({ initial, teams, onSave, onCancel, saving }:
             <option value="B">B</option>
             <option value="C">C</option>
           </select>
+        </AdminFormField>
+        <AdminFormField label="iRacing customer IDs">
+          <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
+            {getIRacingCustomerIds(form).map((customerId) => (
+              <div key={customerId} style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <span className="mono" style={{ flex: 1, fontSize: 12 }}>{customerId}</span>
+                <button
+                  type="button"
+                  onClick={() => removeIRacingCustomerId(customerId)}
+                  aria-label={`Eliminar iRacing customer ID ${customerId}`}
+                  style={{ background: "none", border: "none", color: "var(--status-danger)", cursor: "pointer", fontSize: 14 }}
+                >
+                  &times;
+                </button>
+              </div>
+            ))}
+            <div style={{ display: "flex", gap: 8 }}>
+              <input
+                style={{ ...INPUT_STYLE, flex: 1, fontFamily: "var(--font-mono)" }}
+                value={newIRacingCustomerId}
+                onChange={(e) => setNewIRacingCustomerId(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    addIRacingCustomerId();
+                  }
+                }}
+                placeholder="691962"
+              />
+              <AdminButton
+                type="button"
+                variant="secondary"
+                onClick={addIRacingCustomerId}
+                disabled={!newIRacingCustomerId.trim() || getIRacingCustomerIds(form).includes(newIRacingCustomerId.trim())}
+                style={{ fontSize: 11, padding: "4px 12px", whiteSpace: "nowrap" }}
+              >
+                + ID
+              </AdminButton>
+            </div>
+          </div>
         </AdminFormField>
         <AdminFormField label="Temporada de ingreso">
           <input
@@ -210,7 +269,14 @@ export default function DriverForm({ initial, teams, onSave, onCancel, saving }:
         <AdminButton variant="secondary" onClick={onCancel}>
           Cancelar
         </AdminButton>
-        <AdminButton onClick={() => onSave(form)} disabled={saving}>
+        <AdminButton
+          onClick={() => onSave({
+            ...form,
+            iracingCustomerIds: getIRacingCustomerIds(form),
+            iracingCustomerId: undefined,
+          })}
+          disabled={saving}
+        >
           {saving ? "Guardando..." : "Guardar"}
         </AdminButton>
       </div>

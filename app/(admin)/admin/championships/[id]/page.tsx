@@ -26,8 +26,9 @@ export default function ChampionshipDetailPage({
   );
   const { data: tracks } = useQuery<TrackRef[]>("/api/admin/tracks");
   const [editingMeta, setEditingMeta] = useState(false);
+  const [metaEdits, setMetaEdits] = useState<Partial<Championship>>({});
   const [editingClasses, setEditingClasses] = useState(false);
-  const [classEdits, setClassEdits] = useState<Record<string, { label: string; car: string }>>({});
+  const [classEdits, setClassEdits] = useState<Record<string, { label: string; car: string; iracingClassId: string }>>({});
   const [addingRound, setAddingRound] = useState(false);
   const [deletingRound, setDeletingRound] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -44,20 +45,37 @@ export default function ChampionshipDetailPage({
   if (loading || !champ)
     return <p style={{ color: "var(--text-tertiary)" }}>Cargando...</p>;
 
+  const startEditingMeta = () => {
+    setMetaEdits({
+      name: champ!.name,
+      status: champ!.status,
+      simulator: champ!.simulator ?? "assetto-corsa",
+      teamPoints: champ!.teamPoints ?? false,
+      minLapsPercent: champ!.minLapsPercent ?? 0.75,
+      dropRaces: champ!.dropRaces ?? 0,
+    });
+    setEditingMeta(true);
+  };
+
   const handleSaveMeta = async () => {
     setSaving(true);
     await fetch(`/api/admin/championships/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(champ),
+      body: JSON.stringify({ ...champ, ...metaEdits }),
     });
     setSaving(false);
     setEditingMeta(false);
+    setMetaEdits({});
     refetch();
   };
 
   const handleEditClasses = () => {
-    setClassEdits(Object.fromEntries(champ!.classes.map((c) => [c.id, { label: c.label, car: c.car }])));
+    setClassEdits(Object.fromEntries(champ!.classes.map((c) => [c.id, {
+      label: c.label,
+      car: c.car,
+      iracingClassId: c.iracingClassId ?? "",
+    }])));
     setEditingClasses(true);
   };
 
@@ -167,7 +185,14 @@ export default function ChampionshipDetailPage({
           </h2>
           <AdminButton
             variant="secondary"
-            onClick={() => setEditingMeta(!editingMeta)}
+            onClick={() => {
+              if (editingMeta) {
+                setEditingMeta(false);
+                setMetaEdits({});
+              } else {
+                startEditingMeta();
+              }
+            }}
             style={{ fontSize: 11, padding: "4px 12px" }}
           >
             {editingMeta ? "Cancelar" : "Editar"}
@@ -176,6 +201,9 @@ export default function ChampionshipDetailPage({
         {!editingMeta && (
           <div style={{ display: "flex", gap: 16, fontSize: 13, flexWrap: "wrap" }}>
             <span style={{ color: "var(--text-secondary)" }}>{champ.name}</span>
+            <span style={{ color: "var(--text-tertiary)" }}>
+              {champ.simulator === "iracing" ? "iRacing" : "Assetto Corsa"}
+            </span>
             <span style={{ color: "var(--text-tertiary)" }}>{champ.status}</span>
             <span style={{ color: champ.teamPoints ? "var(--status-success)" : "var(--text-tertiary)" }}>
               Puntos por equipo: {champ.teamPoints ? "ON" : "OFF"}
@@ -190,12 +218,12 @@ export default function ChampionshipDetailPage({
         )}
         {editingMeta && (
           <div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12, marginBottom: 12 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12, marginBottom: 12 }}>
               <AdminFormField label="Nombre">
                 <input
                   style={INPUT_STYLE}
-                  value={champ.name}
-                  onChange={(e) => { champ.name = e.target.value; refetch(); }}
+                  value={metaEdits.name ?? champ.name}
+                  onChange={(e) => setMetaEdits((current) => ({ ...current, name: e.target.value }))}
                 />
               </AdminFormField>
               <AdminFormField label="Temporada">
@@ -204,12 +232,22 @@ export default function ChampionshipDetailPage({
               <AdminFormField label="Estado">
                 <select
                   style={SELECT_STYLE}
-                  value={champ.status}
-                  onChange={(e) => { champ.status = e.target.value as Championship["status"]; refetch(); }}
+                  value={metaEdits.status ?? champ.status}
+                  onChange={(e) => setMetaEdits((current) => ({ ...current, status: e.target.value as Championship["status"] }))}
                 >
                   <option value="upcoming">Upcoming</option>
                   <option value="live">Live</option>
                   <option value="complete">Complete</option>
+                </select>
+              </AdminFormField>
+              <AdminFormField label="Simulador">
+                <select
+                  style={SELECT_STYLE}
+                  value={metaEdits.simulator ?? champ.simulator ?? "assetto-corsa"}
+                  onChange={(e) => setMetaEdits((current) => ({ ...current, simulator: e.target.value as Championship["simulator"] }))}
+                >
+                  <option value="assetto-corsa">Assetto Corsa</option>
+                  <option value="iracing">iRacing</option>
                 </select>
               </AdminFormField>
             </div>
@@ -217,8 +255,8 @@ export default function ChampionshipDetailPage({
               <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer", fontSize: 13 }}>
                 <input
                   type="checkbox"
-                  checked={champ.teamPoints ?? false}
-                  onChange={(e) => { champ.teamPoints = e.target.checked; refetch(); }}
+                  checked={metaEdits.teamPoints ?? champ.teamPoints ?? false}
+                  onChange={(e) => setMetaEdits((current) => ({ ...current, teamPoints: e.target.checked }))}
                   style={{ width: 16, height: 16, accentColor: "var(--accent-red)", cursor: "pointer" }}
                 />
                 <span style={{ color: "var(--text-primary)" }}>Puntos por equipo</span>
@@ -233,11 +271,10 @@ export default function ChampionshipDetailPage({
                   min={0}
                   max={100}
                   step={1}
-                  value={Math.round(((champ.minLapsPercent ?? 0.75)) * 100)}
+                  value={Math.round(((metaEdits.minLapsPercent ?? champ.minLapsPercent ?? 0.75)) * 100)}
                   onChange={(e) => {
                     const pct = Math.min(100, Math.max(0, parseFloat(e.target.value) || 0));
-                    champ.minLapsPercent = pct / 100;
-                    refetch();
+                    setMetaEdits((current) => ({ ...current, minLapsPercent: pct / 100 }));
                   }}
                 />
               </AdminFormField>
@@ -253,11 +290,10 @@ export default function ChampionshipDetailPage({
                   min={0}
                   max={champ.rounds.length}
                   step={1}
-                  value={champ.dropRaces ?? 0}
+                  value={metaEdits.dropRaces ?? champ.dropRaces ?? 0}
                   onChange={(e) => {
                     const n = Math.max(0, Math.min(champ.rounds.length, parseInt(e.target.value) || 0));
-                    champ.dropRaces = n;
-                    refetch();
+                    setMetaEdits((current) => ({ ...current, dropRaces: n }));
                   }}
                 />
               </AdminFormField>
@@ -293,6 +329,7 @@ export default function ChampionshipDetailPage({
                 <span className="mono" style={{ color: "var(--text-tertiary)", minWidth: 80 }}>{c.id}</span>
                 <span style={{ color: "var(--text-primary)", minWidth: 100 }}>{c.label}</span>
                 <span style={{ color: "var(--text-secondary)" }}>{c.car}</span>
+                {c.iracingClassId && <span className="mono" style={{ color: "var(--text-tertiary)" }}>iRacing #{c.iracingClassId}</span>}
               </div>
             ))}
           </div>
@@ -300,7 +337,7 @@ export default function ChampionshipDetailPage({
           <div>
             <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 14 }}>
               {champ.classes.map((c) => (
-                <div key={c.id} style={{ display: "grid", gridTemplateColumns: "80px 1fr 1fr", gap: 12, alignItems: "center" }}>
+                <div key={c.id} style={{ display: "grid", gridTemplateColumns: "80px repeat(3, minmax(0, 1fr))", gap: 12, alignItems: "center" }}>
                   <span className="mono" style={{ color: "var(--text-tertiary)", fontSize: 12 }}>{c.id}</span>
                   <AdminFormField label="Nombre">
                     <input
@@ -318,6 +355,16 @@ export default function ChampionshipDetailPage({
                       onChange={(e) =>
                         setClassEdits((prev) => ({ ...prev, [c.id]: { ...prev[c.id], car: e.target.value } }))
                       }
+                    />
+                  </AdminFormField>
+                  <AdminFormField label="iRacing class ID">
+                    <input
+                      style={INPUT_STYLE}
+                      value={classEdits[c.id]?.iracingClassId ?? c.iracingClassId ?? ""}
+                      onChange={(e) =>
+                        setClassEdits((prev) => ({ ...prev, [c.id]: { ...prev[c.id], iracingClassId: e.target.value } }))
+                      }
+                      placeholder="74"
                     />
                   </AdminFormField>
                 </div>

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Driver, Team, TrackRef, Championship, BlogPost } from "@/lib/types";
+import { invalidateStore } from "@/lib/store";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 
@@ -22,6 +23,7 @@ export function writeDriversFile(data: DriversFile): void {
     JSON.stringify(data, null, 2),
     "utf-8",
   );
+  invalidateStore();
 }
 
 /* ── Tracks (tracks.json) ────────────────────────────────────── */
@@ -66,11 +68,13 @@ export function writeChampionshipFile(
     JSON.stringify(data, null, 2),
     "utf-8",
   );
+  invalidateStore();
 }
 
 export function deleteChampionshipFile(id: string): void {
   const p = path.join(DATA_DIR, `${id}.json`);
   if (fs.existsSync(p)) fs.unlinkSync(p);
+  invalidateStore();
 }
 
 /* ── Blog (blog.json) ────────────────────────────────────────── */
